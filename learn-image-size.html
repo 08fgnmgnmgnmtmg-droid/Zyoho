@@ -107,11 +107,42 @@ textarea.share-text{width:100%;font:inherit;line-height:1.6;margin:12px 0 6px;pa
 
 </style>
   <noscript><style>.note-choices{display:none}</style></noscript>
-</head><body class="note-site">
+<style>
+/* ページを覆わない案内。どちらの選択にも同じ大きさのボタンを使う。 */
+#bp-consent[hidden],#bp-foot[hidden],#bp-policy:not([open]){display:none!important}
+.bp-consent,.bp-foot,#bp-policy{box-sizing:border-box;color:var(--ink,#153444);font:inherit;line-height:1.65}
+.bp-consent{display:flex;align-items:center;justify-content:space-between;gap:12px 26px;margin:16px auto 0;width:min(92%,1060px);padding:16px 20px 10px;background:var(--stub,#fff8dc);border:1.5px solid var(--border,#153444);border-left:6px solid var(--accent,#00636c);border-radius:4px}
+.bp-consent p{font-size:14px;margin:4px 0 0}
+.bp-consent strong{font-size:16px}
+.bp-actions,.bp-policy-top,.bp-foot{display:flex;align-items:center;gap:10px}
+.bp-actions{flex-shrink:0;flex-wrap:wrap;padding-bottom:6px}
+.bp-actions button,#bp-close{box-sizing:border-box;min-height:46px;min-width:106px;font:inherit;font-size:15px;font-weight:bold;color:var(--accent,#00636c);border:1.5px solid var(--accent,#00636c);background:var(--paper,#fff);padding:8px 12px;border-radius:5px;cursor:pointer}
+.bp-link{font:inherit;color:var(--accent,#00636c);font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;background:none;border:none;cursor:pointer;text-align:left;padding:2px 0}
+.bp-foot{justify-content:center;flex-wrap:wrap;padding:6px 12px max(24px,env(safe-area-inset-bottom));font-size:14px}
+.bp-foot span{font-size:13px}
+#bp-policy{width:min(92%,600px);padding:0 22px 18px;border-radius:7px;border:2px solid var(--border,#153444);background:var(--paper,#fff);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;margin:auto;text-align:left}
+#bp-policy::backdrop{background:#0d263a80}
+#bp-policy .bp-policy-top{position:sticky;top:0;padding:12px 0;background:var(--paper,#fff);border-bottom:1px solid var(--line,#c8d6dc);justify-content:space-between}
+#bp-policy h2{font-size:19px;margin:0}
+#bp-policy h3{font-size:16px;margin:18px 0 4px}
+#bp-policy p{font-size:15px;margin:8px 0 14px}
+#bp-policy a{color:var(--accent,#00636c);text-decoration:underline}
+#bp-close{min-width:68px}
+.bp-actions button:hover,#bp-close:hover{background:var(--well,#edf4f0)}
+@media(max-width:780px){.bp-consent{display:block;padding:12px 14px 8px}.bp-actions button{flex:1}.bp-foot{gap:0 12px}}
+@media print{.bp-consent,.bp-foot,#bp-policy{display:none!important}}
+
+</style></head><body class="note-site">
 <nav class="note-top" aria-label="メイン"><div>
  <a href="index.html#home" aria-label="BitPrep ホーム"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAoUlEQVR42mNgGAWkAl4h2/+0UIuiiViNpKhF0QQCxGgmRS2GJnSNYPG/n8AYRQyLWqItQNYIMxwZ41JLkgUwjcRYAFM78D44f+8PiiH4LIDJgfQQHQfDxIKGaRCMxWAUDFVHtg+wuRibj0i2AJcl2DBMPdEWkGIJsuEkFRcwjX+8bAhiol2PzSf4DP6fbYgVk2wJLkxzC8iqD3BZQIrc8AIABrOzOIkM+n0AAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAAASCAYAAAD15uiRAAAAj0lEQVR42u3XwQ2AIAwF0K7gIi7AGq7g/ncveCV6sL/9Nkp+Ey4g/vhIAG1Zt+5pdqljb31sBlY09zMlOBIcOv703upcwc0K5+1H57NyvVsDuoUIjg0XDciO0z+MvAC3fsGR4LLBVYeOdx66QIITHBcu+rzg3oJjHQ5ZeBZE9ppUfh2ZHk71s189wQlOhcCd4EVepm2H5FUAAAAASUVORK5CYII=" alt="BitPrep"></a>
  <a href="index.html#cards">用語カード</a><a href="index.html#rail">ゲーム</a><a href="index.html#guide">使い方</a>
 </div></nav>
+<section id="bp-consent" class="bp-consent" aria-label="アクセス解析の選択" hidden>
+  <div><strong>使いやすさの改善にご協力いただけますか？</strong>
+  <p>許可すると、Google アナリティクスがCookieを使い、閲覧ページやゲームの利用、問題の正誤などを集計します。断ってもすべての教材を使えます。</p>
+  <button type="button" class="bp-link" id="bp-more">詳しい内容とプライバシーポリシー</button></div>
+  <div class="bp-actions"><button type="button" id="bp-no">許可しない</button><button type="button" id="bp-yes">許可する</button></div>
+</section>
 <main><article id="overview" class="reader"><a class="note-return" href="learn.html">← 解き方と用語集一覧</a>
  <header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABICAYAAAByQzKvAAAE2ElEQVR42u2cMWsVQRDH8y3Exj6NjQiCjSLBgE1QEEWtNFimCMIrhRTaBi3sFSxS2tj4KQRBSBes7aJE8MIcN8e8uZndud29vcvdLvzJe3t7ezO/nZu927uXjY1SSimllFJKKaWUUkopZfal+vWsWqTjlzfvV+D87wfXOyqAEwGW4KaEDHBRBXBCwBQsVwFcIjgd4DLJFcAF8OILgMylxQI+/bKqqv9ngwn6XzTgr1e3ag0BF/sugIlSgl0k4Orpq4qniJSQeV+LSxESYA1ODNzF5WAAyyVNcj7Ip4d73qhd9CTnimAfNIRLIXsHpABemfMpX5OwpJPFX6b5roMhWmuAuwcdwFDny9V9Ac9qMHyA1/KtAljLywWwAzAA60BzAFb36QkY2l06eqm2nxR8izESYDUaPYC1/fsA/nTysALNFrDrVAd1ABtSixUwtEHAV1487uzji+7scC3GIGDt9I5a5Gn6RMAWW8BmFG/vi+6sxWIMRGANuIEwmA73vMuWaC8FDFEsteH1o0Sv61RDuC3gIeE2wmd8MevIrugeJT24jMFVtJwL7ng818NUKmgLASJF92iALacadTi3+gKmmgRgbggCRoPGhMsBa5HOt/P0AP6MloclQ6hBOVOCFaBrOwbHJJ7zTQFeH8AxOXi0CNaMoaNdv9h38jGLvr99vqbQHOxKe6OlCJ4qqMHgvBZhMUBdkRsCGOz2pb3RJjhuTA3v52oN8P7p31pw57X55EMSwPt3djoKBTyp9y365MGLAtiVg7PBpeA0Y3wRDHBzAe4rX9obHCxAA0mG8FTBASPYXIARMtqM9ohnWbPNl/aSQ+ZguSHg6JtbN9bBNnV8IoO6g2//WqUGDG9PxgLO+v4bN04yksOU6ijgqUWw5F/HR0eb5HA7asC927nZyleX8jJtTMDBkP98vmeDGwg41Y1FMsBQrP4KGhQwQANRI9s64hDWjXG7DP6grBE8OOAa8tmRHbCxru0bC2nT68xxifTbHk+L4KZt0LHPjur9ggEnc5g5i/1K33uD5ANFylB+ULhBgDnk1kAe0bsHHeNNTsHjd+MgiEB9fZGodA2odFzJJ5eNyQBTA1rHUAZj1oDQ/QInmNYW1PG2fT/XwDt80pgEX6b9eH23C7fRGmxDrlajzjNApr4ALiq0H9yf2aNBpZNmcATjDExBI9xOZANkK+ieZ4EZUEQ+bfsgubX263hbhfv+9qO4FIGRjB3xiPap44AENQVcCzxjPuVwUeg/6NrWfi0MwOjbZQAMHeIB+oKW8nhn8tTOAFcd3cbbsUgMtpVEMIebbOEHAXPIKWBPVZKfwAGgIuDkK2oIGQ4E4pAvInRuO/cDfUUNumTJAVP5IlsbjKlEJ7dP8pG+7zHYojsCxtwsSUslLocobGmQpM/S3xCBvfzKgIOlgLM9h+MG0O99IQ8pDT6CpAtCWuRmfyaHk5+2guVKJ1QxkWeJTJcNdHUNP2tRO8p7ERQ2f5TCo9zlpHUwsF2qtvxOjEKdxL9GcB1cSydDQ7O21eDxILkQvyyikREDrU/qsQCe1c+6YgFLud13ZtCbAj7QG3MrdGL0AZauSqRcL+VMH+DZ/ssZDRCFwIFKQHidBNiVR2f/O2brCx3WaOPbfYAXWTjUmCuZAnTES8fc5RyuKZ7TZ/qXFwAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><div><b>情報Ⅰ　／　ミニ解説 02</b><h1>画像のデータ量とRGBの計算</h1></div></header>
  <p class="note-lead">無圧縮の画像データ量は、横の画素数×縦の画素数×1画素のビット数。最後に8で割るとバイトに直せます。</p>
@@ -125,7 +156,201 @@ textarea.share-text{width:100%;font:inherit;line-height:1.6;margin:12px 0 6px;pa
  </section><div class="note-actions"><a href="index.html#challenge/design-2.design-21.design-23">関連する3問を解く →</a><a href="index.html#arcade/1">RGBを混ぜて色を作る</a></div>
  <h2>あわせて学ぶ</h2><a class="note-link" href="learn-audio-size.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABICAYAAAByQzKvAAAEXUlEQVR42u2cv2sVQRDH829Y2AqpRQjaBOTJK6PRKmW0sNTkPwhosBXEPlrlb7C0UrCwjVUqEUkn8gRX5nDOebOzP+/2ds3NwJcX9r27nfns7OzevXvZ2FBTU1NTU1NTU1NTU1NTy7Yrm/dMrpReJOCL3RvJUsAZgGNMAStgLREKWAErYN2mKbyymg1g82prcs0O8JSZO1vA5my5pq/716y2VPFzKODCUsCJ+rC4qoBLlogQYC0RuRn8cGGrcAY3PSgu5xTwyBcUQ0sElISuLAiA+/ciS0QKMPjst72jNkuLz7maGZwC2Xx6akBNAkbnntx5YTlYE/DN7eMoYN0xnhjqL2KZgEvvIu4/u4iCjDMQ1RRg6hiIQ665DwbAIF+pwOTgMTRVGkoCHnIlh4B9kHn2SjE0k73oHHXQd7MHpvfQGzvSOWgNppKgSb6jmtg5uJzjAde4XckBc8hN31OueSM9Vi7AFFxMmau+e3CViJaVUuaaqb//C+CUMtdk/aUOmvMTp0b9FoOd+/PxviVpj95kHU4N3Pf+3fdfvIr5XMgHCtjyL1Dmmq/BCPjgx89O5vfKbO69LgL44PaOJQ7YnB32CpW5als1aXMuOdcy4JQyN3lp8EENAQa4rQBu5hmLfrpnOIaAEWwrgLnWfPa8XwysqPMT83x7ywIKbegUrurQdvTuV6+SgLE/Cpj6xf3ngL+/eRAciHEWMRfYTMBTZXAOYJAPrAQ67w7Z6tREwSUOvty51SumrdQFBAec6lcs3EGQU0YxO5CRLzJqAQYVBQzOgeAYPA7baL3CtqkuhaX+qF/c/xywgwB3sFanSYAtp43pwdM2enzSbPHp0VF3s93qLwBzKGDoKxuwFTyDM4WoL87B+Av3n/L6STpmddr7lLXQWYFRy4TjhcRF++EmfbZrX443uN2g2VCluLIAf3y8YFCW68FBZ5ITDO4YmZs6IGvHuAbKdQ4wiAsFcTrADgIMiwJCptOvD5o6MXamVNeyh+uCOgguvYIDyCAKl0JeyzIc7YjFsQuAZkstmOhr7zOp5SQ+SXjFNwjy2+VuJ14yYmRBxyAQbmJNLwFV9nu5NkOxHRlcXxwMh0sXOzgZnBSzOQe2lP0WXF/2W5l2GDx2DB9prPA3cCgGmEMeA3SLwrh4rDCTkQOyGe2ZXwqZlg0Kmr/+TzBdYDFWEDIocm+Ynpx2KsH2ga+R/SHfpEzlmuTmO+1AcgLlCyomSA5GAhWCmeIDzkw6OylYfC3+BDzthHbOJdXrlIDHkm/28LqKM5RmK42x2tf20khzhzGrXdnuy9ChYMEHV980IajfNLZqv9ug2exSKmAfBDozpKmc81leU6Wnfqr/MIY7SF9TQEwNWFq0pKd+Nlq2UK1OgUa3ibmAL92/OnCVjhxovvOEANOBvnT/RyJUqzkI18IZO2AcMF+wZmE0izgIDsyXcfwYaSfTxELVShnxLZwpC63rnLMGHGpLKUWzBjon+wMuP95xmQzRPQAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><span><b>音声のデータ量と標本化周波数</b><small>同じ長さでもステレオは何倍？</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-design.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u2ZMU7EQAwAr+QTSJQ8hB/Q8QE6KiquhQaJigZR8Yl0/IAnICQqfkABzSKjOHKM12tnvTlAa8lS7nLKzji+ze3eZtOjR4//HQfDdeoClbF3dprS8/Y74RjSDI/pGawVPOTn7XFZgILzpBf2Zq0AwJsEtDtQgjwc7sJEpOq7BOh3IAdrTa+QBu8WKIHT967en9TzmgwdV4J3V59XPgeRXs9nr0GCvj4ZUrEAVELq+0XVzw2KgAA+BRyPIngewDHgGEVKLRbSOiZ4QQAlEJgLoARch7dbGDwV4PA/BISkAlJSASoR3joSfAuB6Zqtqs8H0yT4d8ACD7kKPB28ZhaywIcJzEBvtiJIrqqW82F9n5t5EHwKOB5FNGhLhvZ9rvoIzAVqJCzzfbyAkLUCKFHdOmsLYFCR6urnZqCchBeefp5G5NohK1CahTwtM/V+QSJMQHsOeMF5y3ABOm03E8B8uNQfThz46OKluJILE9CexACOAccokhMAcJ6WpWjVLoAkgPCSgCQx9fsYFolqeKuAlNLvJAAtCbylj1k2k4gUoNXmAjTDBEoSufaR+l+rfnMJyyxkhbcKLJbQ1sTac8C6S2eFD7kL2vLSC+8BrxbQJDQRScoDvP94HycgbStqW4i5nbmdCkTsjVrBeYYJ1O5O7/wOeEV+vcCSf2hWn4FaxJ+Gt8j0/4V79PDFF5mceMyLkNpdAAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><span><b>情報デザインの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a>
  <div class="note-bottom"><a href="learn.html">解説一覧へ</a><a href="index.html#home">今日の5問へ →</a></div></article>
-<div class="note-share" hidden><button type="button" id="shareLesson">このページを共有</button><span role="status"></span><input hidden readonly aria-label="ページのURL"></div></main><script>
+<div class="note-share" hidden><button type="button" id="shareLesson">このページを共有</button><span role="status"></span><input hidden readonly aria-label="ページのURL"></div></main><div class="bp-foot" id="bp-foot" hidden>
+ <button type="button" id="bp-settings" class="bp-link">プライバシーとアクセス解析の設定</button>
+ <span id="bp-mode" role="status" aria-live="polite"></span>
+</div>
+<dialog id="bp-policy" aria-labelledby="bp-title">
+ <div class="bp-policy-top"><h2 id="bp-title">プライバシーポリシー</h2><button type="button" id="bp-close">閉じる</button></div>
+ <p id="bp-info"></p>
+ <h3>学習の記録</h3>
+ <p>BitPrep は解答履歴、メモ、自作カード、進捗などをお使いのブラウザ内に保存します。解析を断っても教材と復習の機能は変わりません。</p>
+ <h3>許可した場合に送る情報</h3>
+ <p>どの教材が使われ、どの問題で学習が中断されるかを把握し、説明や難易度を改善するために Google アナリティクス 4 を利用します。Google に閲覧ページ、参照元のサイト、利用時間、端末・ブラウザの情報、Cookieの識別子、画面の移動、ゲーム名とステージ・開始・クリア、問題番号・分野・正誤・中断、カードの利用回数や共有操作などが送信されます。</p>
+ <p>氏名・メモ・検索語・自作カードの文章・選んだ答えの内容・共有相手を計測項目に含めません。広告向けのパーソナライズと Google シグナルはこのサイトのタグで無効にしています。</p>
+ <h3>あとから変更できます</h3>
+ <p>選択はこのブラウザに最長180日保存します。各ページ下部の設定から、いつでも今後の計測を停止できます。停止するとこのサイトの解析用Cookieを削除します。学習記録は残り、すでに送ったデータは取り消されません。</p>
+ <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータの利用について（外部サイト）</a></p>
+ <div class="bp-actions"><button type="button" id="bp-stop">許可しない</button><button type="button" id="bp-start">許可する</button></div>
+</dialog>
+<script>
+// flat-pages.mjs が各ファイルに埋め込む。公開先と機能を限定し、同意前には gtag.js 自体を読み込まない。
+;(()=>{
+ const ID='G-XFMGW2MXBG'
+ const root='https://08fgnmgnmgnmtmg-droid.github.io/Zyoho/'
+ const file='learn-image-size.html'
+ const page=root+(file==='index.html'?'':file)
+ const here=location.origin+location.pathname
+ if(here!==page&&here!==root+file)return
+ const w=window,d=document,get=id=>d.getElementById('bp-'+id)
+ const panel=get('consent'),policy=get('policy'),foot=get('foot')
+ if(!panel||!policy||!foot)return
+ const storage='bitprep.Zyoho.ga4.opt.v1',days=180,flag='ga-disable-'+ID
+ const screens=new Set('home bank stats review play trace exam cards cases world friends arcade rail ride pairs guide learn challenge'.split(' '))
+ const modes=new Set(['daily','mock','exam','friend','free'])
+ const groups=['society','design','program','data']
+ const rails=['binary_signal','pixel_restore','shortest_route','cat_route','passenger_list','scatter_plot']
+ const quests=['survey','rgb','stairs','forecast']
+ const cleanRef=()=>{try{return new URL(d.referrer).origin+'/'}catch{return ''}}
+ const pageFields={page_location:page,page_referrer:cleanRef(),page_title:d.title}
+ let state='',allowed=false,configured=false,stored=true,expires=0,script=null
+ let screen='',game=null,current=null,selected=new WeakMap()
+ const ga=function(){w.dataLayer.push(arguments)}
+ const choice=()=>{
+  try{
+   const saved=JSON.parse(localStorage.getItem(storage)||'null')
+   return saved&&['yes','no'].includes(saved.value)&&Number.isFinite(saved.until)&&saved.until>Date.now()?saved:null
+  }catch{return null}
+ }
+ function removeCookies(){
+  // 他の GitHub Pages プロジェクトの Cookie には触れない。
+  try{
+   for(const entry of d.cookie.split(';')){
+    const key=entry.split('=')[0].trim()
+    if(!/^_?bpzyoho(?:_|$)[A-Za-z0-9_-]*$/.test(key))continue
+    for(const path of ['/Zyoho/','/Zyoho','/'])d.cookie=key+'=; Max-Age=0; Path='+path+'; Secure; SameSite=Lax'
+   }
+  }catch{}
+ }
+ function status(){
+  get('mode').textContent=(state==='yes'?'解析を許可中':state==='no'?'解析オフ':'未選択')+(stored?'':'（このページのみ）')
+  get('info').textContent='現在の設定　'+get('mode').textContent+'。どちらを選んでも無料です。'
+ }
+ function ready(){
+  if(allowed&&Date.now()>=expires)apply(null)
+  return allowed&&!w[flag]
+ }
+ // イベント名と項目は以下の呼び出し元だけで組み立てる。入力欄、DOMの本文、URLの検索文字列、ハッシュは渡さない。
+ function event(name,fields={}){
+  if(!ready())return
+  try{ga('event',name,{send_to:ID,...pageFields,...fields})}catch{}
+ }
+ function enable(){
+  w[flag]=false
+  allowed=true
+  if(!configured){
+   configured=true
+   w.dataLayer=w.dataLayer||[]
+   w.gtag=ga
+   ga('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
+   ga('js',new Date())
+   ga('config',ID,{...pageFields,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,
+    cookie_domain:'none',cookie_prefix:'bpzyoho',cookie_path:'/Zyoho/',cookie_expires:days*86400,cookie_flags:'SameSite=Lax;Secure'})
+   script=d.createElement('script')
+   script.async=true;script.referrerPolicy='origin'
+   script.src='https://www.googletagmanager.com/gtag/js?id='+ID
+   script.onerror=()=>{if(allowed)get('mode').textContent='解析を読み込めませんでした。教材は利用できます。'}
+   d.head.appendChild(script)
+  }
+  if(screen)event('screen_open',{section_name:screen})
+ }
+ function apply(saved){
+  const value=saved?.value||''
+  expires=saved?.until||0
+  state=value;panel.hidden=!!state
+  foot.hidden=false
+  status()
+  if(state==='yes'){
+   if(!allowed){
+    try{enable()}catch{allowed=false;w[flag]=true;get('mode').textContent='解析オフ（読み込み失敗）'}
+   }
+  }else{
+   allowed=false;w[flag]=true
+   if(game)game.started=false
+   current=null;selected=new WeakMap()
+   removeCookies()
+  }
+ }
+ function set(value){
+  const record={value,until:Date.now()+days*86400000}
+  try{localStorage.setItem(storage,JSON.stringify(record));stored=true}
+  catch{stored=false;try{localStorage.removeItem(storage)}catch{}}
+  if(policy.open)policy.close()
+  apply(record)
+ }
+ function sync(){if(stored)apply(choice())}
+ function open(){status();if(!policy.open)policy.showModal()}
+ for(const key of ['more','settings'])get(key).addEventListener('click',open)
+ get('close').addEventListener('click',()=>policy.close())
+ for(const key of ['yes','start'])get(key).addEventListener('click',()=>set('yes'))
+ for(const key of ['no','stop'])get(key).addEventListener('click',()=>set('no'))
+ w.addEventListener('storage',e=>{if(e.key===storage||e.key===null)sync()})
+ w.addEventListener('pageshow',e=>{if(e.persisted)sync()})
+ d.addEventListener('visibilitychange',()=>{if(d.visibilityState==='visible')sync()})
+ const modeOf=k=>modes.has(k)?k:'practice'
+ function question(q){
+  if(!q||!Number.isInteger(q.fi)||!groups[q.fi]||!(/^(?:(?:society|design|program|data)-[1-9][0-9]?|case-[0-9]{1,2}-[0-4])$/.test(q.id)))return null
+  return {question_id:q.id,study_field:groups[q.fi]}
+ }
+ function pause(){
+  const prev=current
+  current=null
+  if(!prev||prev.s.finished||!prev.q)return
+  if(!prev.s.until&&prev.s.given[prev.s.i]!=null&&prev.s.i===prev.s.ids.length-1)return
+  event('quiz_pause',{...prev.q,study_mode:prev.mode,question_pos:prev.s.i+1})
+ }
+ w.addEventListener('pagehide',pause)
+ function touch(){
+  if(!game||game.started||game.complete||!ready())return
+  game.started=true
+  event('game_start',game.fields)
+ }
+ const api={
+  navigate(name,arg){
+   const section=screens.has(name)?name:'home'
+   const key=section==='play'?section+'_'+modeOf(arg):section
+   if(key===screen)return
+   if(current)pause()
+   game=null
+   screen=key
+   event('screen_open',{section_name:screen})
+  },
+  gameReady(type,i=0,l=0){
+   const id=type==='pair'?'pairs':type==='rail'?rails[i]:quests[i]
+   game=id&&Number.isInteger(l)&&l>=0&&l<=2?{fields:{game_id:id,stage_no:'stage_'+(l+1)},started:false,complete:false}:null
+  },
+  touch,
+  clearGame(){
+   if(!game||!game.started||game.complete)return
+   game.complete=true
+   event('game_clear',game.fields)
+  },
+  startQuiz(mode){event('quiz_start',{study_mode:modeOf(mode)})},
+  showQuestion(s,mode,q){
+   if(current&&current.s!==s)pause()
+   current=ready()?{s,mode:modeOf(mode),q:question(q)}:null
+  },
+  select(s){
+   if(!ready())return
+   if(!selected.has(s))selected.set(s,new Set())
+   selected.get(s).add(s.i)
+  },
+  answer(s,i,q,mode){
+   if(!ready()||s.given[i]==null)return
+   if(s.until&&!selected.get(s)?.has(i))return
+   const info=question(q)
+   if(!info)return
+   event('quiz_answer',{...info,study_mode:modeOf(mode),answer_result:q.answer===s.given[i]?'correct':'incorrect'})
+  },
+  finishQuiz(s,mode){
+   if(current?.s===s||selected.has(s))event('quiz_complete',{study_mode:modeOf(mode)})
+   if(current?.s===s)current=null
+   selected.delete(s)
+  },
+  card(kind){if(['start','resume','flip','review','complete'].includes(kind))event('card_'+kind)},
+  share(kind,action){
+   if(['lesson','question'].includes(kind)&&['click','copy','native'].includes(action))
+    event(action==='click'?'share_click':'share_done',{share_type:kind,share_action:action})
+  },
+  mini(right){event('lesson_answer',{answer_result:right?'correct':'incorrect'})}
+ }
+ // 計測で例外が起きても学習機能に影響させない。
+ globalThis.bitPrepMetrics=Object.fromEntries(Object.entries(api).map(([key,fn])=>[key,(...args)=>{try{return fn(...args)}catch{}}]))
+ apply(choice())
+})()
+
+
+;
 // 解答は通常の details としても読める。ミニ解説は学習履歴に書き込まない。
 document.addEventListener('click',ev=>{
  const b=ev.target.closest?.('button[data-mini]')
@@ -133,6 +358,7 @@ document.addEventListener('click',ev=>{
  const box=b.closest('.note-quiz')
  if(!box)return
  const right=b.dataset.mini===box.dataset.correct
+ globalThis.bitPrepMetrics?.mini(right)
  box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
  const p=box.querySelector('.note-verdict')
  p.textContent=right?'正解！':'もう一度考えてみよう。'
@@ -146,13 +372,14 @@ if(typeof document.querySelector==='function'&&document.querySelector('.note-sha
  const row=document.querySelector('.note-share')
  row.hidden=false
  row.querySelector('button').addEventListener('click',async()=>{
+  globalThis.bitPrepMetrics?.share('lesson','click')
   const url=new URL(location.href)
   url.search=''
   if(!/^#term-\d+-\d+$/.test(url.hash))url.hash=''
   const status=row.querySelector('[role=status]')
   try{
-   if(navigator.share){await navigator.share({title:document.title,url:url.href});return}
-   await navigator.clipboard.writeText(url.href);status.textContent='リンクをコピーしました。'
+   if(navigator.share){await navigator.share({title:document.title,url:url.href});globalThis.bitPrepMetrics?.share('lesson','native');return}
+   await navigator.clipboard.writeText(url.href);globalThis.bitPrepMetrics?.share('lesson','copy');status.textContent='リンクをコピーしました。'
   }catch(e){
    if(e.name==='AbortError')return
    const box=row.querySelector('input')
