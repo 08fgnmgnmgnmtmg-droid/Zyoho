@@ -1,0 +1,160 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153444">
+  <title>ネットワークとデータの用語集｜情報Ⅰの用語と具体例｜BitPrep</title>
+  <meta name="description" content="ネットワークとデータで学ぶ32語を、意味と具体例で確認できます。プロトコル、IPアドレス、DNSなど、気になる言葉の関連問題に挑戦しましょう。">
+  <meta property="og:site_name" content="BitPrep">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ネットワークとデータの用語集｜情報Ⅰの用語と具体例｜BitPrep">
+  <meta property="og:description" content="ネットワークとデータで学ぶ32語を、意味と具体例で確認できます。プロトコル、IPアドレス、DNSなど、気になる言葉の関連問題に挑戦しましょう。">
+  <meta property="og:image" content="{{ '/social.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="海辺を走る猫の列車とBitPrepの情報Ⅰ無料教材">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ '/learn-terms-data.html' | absolute_url }}">
+  <meta property="og:url" content="{{ '/learn-terms-data.html' | absolute_url }}">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR42mNgGAWDCRhl//+PjOlu9oA5AF0SG6aGpTjNHBIOIMUhJJs1pBxATTzqgMHvAHRAjKGk6Bl1wKgDKHIAMeJEO0Ax+MZ/ECYlC5EaMsgYZh9ZDsAHyHYAKQUSNRyAsxaDuYzU6CDF11h9PmgcQG3HkGzpoHIALseQgqnWpB5wB4yCYQ0ARFhhce6IZ0IAAAAASUVORK5CYII=">
+  <style>
+/* 駅の掲示板・ミニ解説。単体ページでも同じ紙面を使う。 */
+.note-site{margin:0;background:#f8f9f5;color:#112b39;--ink:#112b39;--muted:#4b626b;--border:#153444;--paper:#fff;--well:#edf4f0;--stub:#fff8dc;--line:#d3ddda;--accent:#00636c;--vermilion:#b63419;font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+.note-site *{box-sizing:border-box}
+.note-site a,.reader a{text-decoration:none;color:inherit}
+.note-site a:focus-visible,.note-site button:focus-visible,.note-site summary:focus-visible{outline:3px solid #ce4218;outline-offset:3px}
+.note-site main{width:min(92%,1000px);margin:12px auto 64px}
+.note-site img,.reader img,.platform-note img{image-rendering:pixelated}
+.note-top{border-bottom:2px solid var(--border);background:white}
+.note-top>div{margin:auto;max-width:1000px;display:flex;width:92%;gap:16px;align-items:center;min-height:68px}
+.note-top a{display:inline-flex;align-items:center;font-size:14px;font-weight:750;min-height:44px;gap:8px}
+.note-top a:first-child{margin-right:auto}
+.note-top a img:first-child{width:36px;height:36px}
+.note-top a img+img{width:117px;height:27px}
+.reader{max-width:780px;margin:auto;text-align:left;line-height:1.85;font-size:clamp(16px,1.52vw,18px);overflow-wrap:anywhere}
+.reader.note-hub{max-width:1000px}
+.reader>header{display:flex;align-items:center;gap:clamp(14px,3vw,28px);padding:22px 0;border-top:4px solid var(--border);border-bottom:2px solid var(--border);margin:8px 0 24px}
+.reader>header>img{width:clamp(60px,11vw,110px);height:clamp(60px,11vw,92px);object-fit:contain}
+.reader>header b{font-size:.82em;color:var(--accent);letter-spacing:.05em}
+.reader h1{margin:4px 0 0;font-size:clamp(1.42rem,3vw,2.15rem);font-weight:850;line-height:1.4}
+.reader h2{line-height:1.5;font-size:clamp(1.2rem,2.3vw,1.5rem);margin:34px 0 12px;letter-spacing:.02em}
+.reader p{margin:0 0 16px}
+.reader .note-lead{font-weight:600}
+.reader .note-return,.reader .note-bottom a,.platform-note>div>a{color:var(--accent);font-size:.9rem;font-weight:750;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+.reader .note-bottom,.platform-note>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.reader .note-bottom{margin-top:40px;border-top:2px solid var(--border);padding-top:14px}
+.note-table,.reader pre{max-width:100%;overflow-x:auto;margin:22px 0;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.reader pre{color:#fff;background:#133343;padding:18px;font-size:.95em;white-space:pre;line-height:1.85}
+.reader table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:clamp(.91rem,1.5vw,1.05rem)}
+.reader table th,.reader table td{padding:10px 13px;text-align:center;border:1px solid var(--line);color:inherit}
+.reader table th{background:var(--well)}
+.reader table th[scope=col]{background:#153444;color:white;border-color:#42606b}
+.reader table tr:last-child td{background:var(--stub);font-weight:bold}
+.reader ol{list-style:decimal;padding-left:1.7em}
+.reader ol li{padding:3px 0 9px 4px}
+.reader li::marker{font-weight:850;color:var(--accent)}
+.reader aside{display:flex;gap:16px;align-items:flex-start;background:var(--stub);border-block:1px dashed var(--border);padding:18px}
+.reader aside img{width:44px;height:44px}
+.reader aside b{color:var(--vermilion)}
+.reader aside p,.note-word p{margin:4px 0}
+.note-quiz{padding:clamp(14px,3vw,26px);margin-top:32px;border:2px solid var(--border);border-radius:5px;background:var(--paper);box-shadow:4px 4px 0 var(--border)}
+.reader .note-quiz h2{margin-top:0}
+.note-choices,.note-actions,.term-list,.note-after{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.note-choices button,.reader .note-actions a{font:inherit;font-weight:750;padding:11px 16px;min-height:48px;text-align:center;background:var(--paper);border:1.5px solid var(--border);border-radius:4px;color:var(--ink);cursor:pointer}
+.note-choices button{flex:1 0 auto}
+.note-choices button[aria-pressed=true],.reader .note-actions a:first-child{background:#00636c;color:#fff;border-color:#00545c}
+.reader .note-verdict{color:var(--vermilion);margin:10px 0 0;font-weight:800}
+.reader .note-verdict[data-right=true]{color:var(--accent)}
+.reader .note-quiz summary{color:var(--accent);font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}
+.note-actions{margin:24px 0 40px}
+.term-list{gap:4px 12px;border-block:1px solid var(--line);padding:12px 0}
+.reader .term-list a{padding:7px 6px;color:var(--accent);font-size:16px;text-decoration:underline;text-underline-offset:5px}
+.note-word{scroll-margin:1em;padding:22px 0;border-bottom:1px dashed var(--line)}
+.note-word:target{border-top:4px solid var(--accent)}
+.reader .note-word h2{margin-top:0}
+.note-word .sample{color:var(--muted)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.note-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:12px 4px;min-height:86px}
+.note-link>img{width:66px;height:56px;object-fit:contain}
+.note-link b,.note-link small{display:block;line-height:1.6}
+.note-link small{font-size:.87rem;color:var(--muted)}
+.note-link i{margin-left:auto;color:var(--accent);font:700 1.6rem Arial,sans-serif}
+.platform-note{margin-top:44px}
+.platform-note h2{font-size:clamp(1.25rem,1.95vw,1.62rem)}
+.platform-note>div>a{margin:0;gap:6px}
+.platform-note .note-link{background:var(--well);padding:12px 18px;border-block:1.5px solid var(--border);margin-top:8px}
+.platform-note .note-link b{font-size:1.12rem}
+.note-after{align-items:center;justify-content:space-between;margin:16px 0 6px;gap:12px}
+.note-after img{width:30px;height:28px;object-fit:contain}
+.note-after .under-link,.share-one{min-height:44px}
+.challenge-pass{display:flex;align-items:center;gap:20px;background:var(--stub);padding:20px;border-block:2px dashed var(--border);margin:20px auto}
+.challenge-pass img{width:60px;max-width:20%;object-fit:contain}
+.challenge-pass p{margin:6px 0 0}
+textarea.share-text{width:100%;font:inherit;line-height:1.6;margin:12px 0 6px;padding:10px;color:var(--ink);background:var(--well);border:1px solid var(--line);resize:vertical}
+@media(hover:hover){.reader a:hover,.platform-note a:hover,.note-top a:hover{color:var(--vermilion)}.note-choices button:hover,.reader .note-actions a:hover{box-shadow:0 3px 0 var(--border)}}
+@media(max-width:740px){.note-grid{grid-template-columns:1fr}.note-top>div{gap:10px;min-height:60px}.note-top a{font-size:13px}.note-top a img+img{width:91px;height:21px}.note-top a img:first-child{width:28px;height:28px}.note-link>img{width:50px;height:48px}.note-link{gap:10px}.note-actions a{width:100%}.reader aside{gap:10px;padding:14px}.reader aside img{width:32px;height:32px}.reader table th,.reader table td{padding:9px 7px}.reader .note-bottom a{margin-right:0}.challenge-pass{padding:14px;gap:12px}.platform-note .note-link{padding:12px 6px}}
+@media(max-width:375px){.note-top a:last-child{display:none}.reader>header{gap:9px}.reader>header b{font-size:.75rem}}
+@media print{.note-top,.note-return,.note-actions,.note-bottom,.note-link,.note-choices,.term-list{display:none!important}.note-word,.note-quiz,.note-table{break-inside:avoid}}
+.note-share{max-width:780px;margin:18px auto;font-size:15px}
+.note-share button,.note-share input{color:var(--accent);font:inherit;background:var(--paper);padding:10px 15px;margin-right:12px;min-height:44px;border:1px solid;border-radius:4px}
+.note-share button{cursor:pointer;font-weight:bold}
+.note-share input{width:100%;margin-top:8px}
+@media print{.note-share{display:none}}
+
+</style>
+  <noscript><style>.note-choices{display:none}</style></noscript>
+</head><body class="note-site">
+<nav class="note-top" aria-label="メイン"><div>
+ <a href="index.html#home" aria-label="BitPrep ホーム"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAoUlEQVR42mNgGAWkAl4h2/+0UIuiiViNpKhF0QQCxGgmRS2GJnSNYPG/n8AYRQyLWqItQNYIMxwZ41JLkgUwjcRYAFM78D44f+8PiiH4LIDJgfQQHQfDxIKGaRCMxWAUDFVHtg+wuRibj0i2AJcl2DBMPdEWkGIJsuEkFRcwjX+8bAhiol2PzSf4DP6fbYgVk2wJLkxzC8iqD3BZQIrc8AIABrOzOIkM+n0AAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAAASCAYAAAD15uiRAAAAj0lEQVR42u3XwQ2AIAwF0K7gIi7AGq7g/ncveCV6sL/9Nkp+Ey4g/vhIAG1Zt+5pdqljb31sBlY09zMlOBIcOv703upcwc0K5+1H57NyvVsDuoUIjg0XDciO0z+MvAC3fsGR4LLBVYeOdx66QIITHBcu+rzg3oJjHQ5ZeBZE9ppUfh2ZHk71s189wQlOhcCd4EVepm2H5FUAAAAASUVORK5CYII=" alt="BitPrep"></a>
+ <a href="index.html#cards">用語カード</a><a href="index.html#rail">ゲーム</a><a href="index.html#guide">使い方</a>
+</div></nav>
+<main><article id="overview" class="reader"><a class="note-return" href="learn.html">← 解き方と用語集一覧</a>
+ <header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABvklEQVR42u2ZP0pEMRCH9wDWegCPIFgpgmDjMSzEg3gCKwVPoLWNWNl6DRuLrRZsI1HymDfMTCbJJHmRN/Br3rLL9+XP5IXdbNZaa62m9X136EKGhh9OAMMPJbBoeAmKAk+Fd88HrsvIWsBXFeAApcDvP17uOSoYPqQrvAYcBoLjVFs22iUzQe6eyMCZqA4e27jU76QImO0Bqw05E/i8/cvb/izmApbwOQKLO4CaCdQ6PbsJaMGkvo4Frk6O2wjkgON4WG3M9kDSkhDaIgfqtq/sZ4sQoIBDXrbOXX98zZ5RQu0EwqZ8OJ0CwT1wLFCou0AqfDcJSgAuAQk2FCdRtJRy2iIWkEYfFiWAJYrBOREsoBl9Cb54FlLfFjkBbvQ5ePwsexZqCsTgbQXCmn6/mCVXIAV+0QLVN7KlgAco6UJdBbRtlOtA5V0oUwCfA9IsSPDF54CFQKoEB99cAM9CkIDBwBg++13ISkAjoYG/OTv6TVcB6j4QhGL3gd39eZrEBITAowIAHCb3RubBYdQSuS9zlndiD4oFohJaEMuECzxOAE2S6CEgJUtiafWvJYYR4CSGEoASOEP91zy8AFU/lA7aDCKH73EAAAAASUVORK5CYII=" class="pixel" loading="lazy" alt=""><div><b>情報Ⅰ　／　分野別の用語集</b><h1>ネットワークとデータの用語集</h1></div></header>
+ <p class="note-lead">ネットワークとデータで学ぶ32語を、意味と具体例で確認できます。プロトコル、IPアドレス、DNSなど、気になる言葉の関連問題に挑戦しましょう。</p>
+ <div class="note-actions"><a href="index.html#cards">用語カードで覚える</a><a href="index.html#bank/3">分野の短問へ</a></div>
+ <nav class="term-list" aria-label="用語の目次"><a href="#term-3-0">プロトコル</a><a href="#term-3-1">IPアドレス</a><a href="#term-3-2">DNS</a><a href="#term-3-3">ルータ</a><a href="#term-3-4">パケット</a><a href="#term-3-5">bps</a><a href="#term-3-6">実効速度</a><a href="#term-3-7">主キー</a><a href="#term-3-8">中央値</a><a href="#term-3-9">外れ値</a><a href="#term-3-10">加重平均</a><a href="#term-3-11">相関係数</a><a href="#term-3-12">交絡</a><a href="#term-3-13">四分位範囲</a><a href="#term-3-14">標準偏差</a><a href="#term-3-15">適合率</a><a href="#term-3-16">名義尺度</a><a href="#term-3-17">標準化</a><a href="#term-3-18">残差</a><a href="#term-3-19">再現率</a><a href="#term-3-20">ヘッダ</a><a href="#term-3-21">伝送効率</a><a href="#term-3-22">外部キー</a><a href="#term-3-23">選択（データベース）</a><a href="#term-3-24">結合（データベース）</a><a href="#term-3-25">欠損値</a><a href="#term-3-26">分散</a><a href="#term-3-27">クロス集計</a><a href="#term-3-28">移動平均</a><a href="#term-3-29">因果関係</a><a href="#term-3-30">箱ひげ図</a><a href="#term-3-31">回帰直線</a></nav>
+ <section class="note-word" id="term-3-0"><h2>プロトコル</h2><p>通信相手の間でデータの形式や手順を取り決めた規約。</p><p class="sample">例　Web上の情報をやりとりするHTTPもプロトコルの一つ。</p><a class="note-return" href="index.html#challenge/data-5">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-1"><h2>IPアドレス</h2><p>IPネットワークで通信先などを識別するためのアドレス。</p><p class="sample">例　IPv4は32ビット。8ビットずつ区切って表すことが多い。</p><a class="note-return" href="index.html#challenge/data-7">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-2"><h2>DNS</h2><p>ドメイン名に対応するIPアドレスなどを問い合わせる仕組み。</p><p class="sample">例　Webページの名前から、接続に必要なアドレスを調べる。</p><a class="note-return" href="index.html#challenge/data-3">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-3"><h2>ルータ</h2><p>異なるネットワークを結び、宛先に応じてパケットの転送先を選ぶ機器。</p><p class="sample">例　家庭内ネットワークから別のネットワークへ通信を中継する。</p><a class="note-return" href="index.html#challenge/data-4">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-4"><h2>パケット</h2><p>通信のために分割されたデータのまとまり。</p><p class="sample">例　本文が最大1,000バイトなら、本文2,001バイトには3個必要。</p><a class="note-return" href="index.html#challenge/data-6">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-5"><h2>bps</h2><p>1秒あたりに転送するビット数。</p><p class="sample">例　8 Mbps は毎秒8メガビットで、毎秒1 MBに相当する。</p><a class="note-return" href="index.html#challenge/data-1">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-6"><h2>実効速度</h2><p>実際に目的のデータを転送できる速度。</p><p class="sample">例　100 Mbpsの80％なら80 Mbps。</p><a class="note-return" href="index.html#challenge/data-2">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-7"><h2>主キー</h2><p>データベースの行を一意に特定するために選ぶ列または列の組。</p><p class="sample">例　同姓同名がいても重複のない会員番号で識別できる。</p><a class="note-return" href="index.html#challenge/data-8">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-8"><h2>中央値</h2><p>数値を順に並べたとき中央にくる値。偶数個なら中央2個の平均。</p><p class="sample">例　2、3、7、50の中央値は (3＋7)/2 ＝ 5。</p><a class="note-return" href="index.html#challenge/data-10">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-9"><h2>外れ値</h2><p>他の観測値から大きく離れた値。</p><p class="sample">例　入力ミスか実際の珍しい観測かを確かめて扱いを決める。</p><a class="note-return" href="index.html#challenge/data-11">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-10"><h2>加重平均</h2><p>値ごとに重みを掛け、その合計を重みの合計で割った平均。</p><p class="sample">例　クラスの人数が異なるなら、人数を重みにして各クラスの平均をまとめる。</p><a class="note-return" href="index.html#challenge/data-12">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-11"><h2>相関係数</h2><p>二つの量の直線的な関係の強さと向きを−1から1で表す指標。</p><p class="sample">例　−0.9は強い負の相関。0に近くても曲線的な関係があることはある。</p><a class="note-return" href="index.html#challenge/data-13">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-12"><h2>交絡</h2><p>共通の要因が、比較したい二つの変数の関係に影響すること。</p><p class="sample">例　気温がアイスの売上とプールの利用者数の両方に関係する場合。</p><a class="note-return" href="index.html#challenge/data-14">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-13"><h2>四分位範囲</h2><p>第3四分位数から第1四分位数を引いた値。</p><p class="sample">例　箱ひげ図の箱の長さに対応する。</p><a class="note-return" href="index.html#challenge/data-15">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-14"><h2>標準偏差</h2><p>分散の正の平方根または0。元のデータと同じ単位でばらつきを示す。</p><p class="sample">例　全員の点に一律5点を足しても、平均との差は変わらない。</p><a class="note-return" href="index.html#challenge/data-16">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-15"><h2>適合率</h2><p>陽性と予測したもののうち、実際に陽性だったものの割合。</p><p class="sample">例　迷惑と予測した50件のうち実際に迷惑が40件なら80％。</p><a class="note-return" href="index.html#challenge/data-20">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-16"><h2>名義尺度</h2><p>種類の違いだけを表す尺度。</p><p class="sample">例　背番号や商品コードを足しても量にはならない。</p><a class="note-return" href="index.html#challenge/data-24">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-17"><h2>標準化</h2><p>各値から平均を引き、標準偏差で割って相対的な位置を表す変換。</p><p class="sample">例　平均より標準偏差一つ分だけ上なら値は1。標準偏差が0の場合は使えない。</p><a class="note-return" href="index.html#challenge/data-25">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-18"><h2>残差</h2><p>実測値からモデルの予測値を引いた差。</p><p class="sample">例　実測13、予測16なら残差は−3。</p><a class="note-return" href="index.html#challenge/data-27">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-19"><h2>再現率</h2><p>実際の陽性のうち、陽性と予測できた割合。</p><p class="sample">例　実際に不良の60件のうち48件を見つけたら80％。</p><a class="note-return" href="index.html#challenge/data-29">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-20"><h2>ヘッダ</h2><p>通信で、データ本体の前に付ける宛先などの制御情報。</p><p class="sample">例　1個につき40バイト付く場合、データを3個のパケットに分けると合計120バイト増える。</p><a class="note-return" href="index.html#challenge/data-22">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-21"><h2>伝送効率</h2><p>送ったデータ全体に対して、目的のデータが占める割合。</p><p class="sample">例　合計1,000バイトのうち本体が900バイトなら、効率は 900 ÷ 1,000 ＝ 90％。</p><a class="note-return" href="index.html#challenge/data-2">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-22"><h2>外部キー</h2><p>別の表の主キーなどを参照し、表の間の対応を表す列または列の組。</p><p class="sample">例　貸出表の会員番号から、会員表に登録された氏名を調べられる。</p><a class="note-return" href="index.html#challenge/data-23">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-23"><h2>選択（データベース）</h2><p>表から、指定した条件に合う行を取り出す操作。</p><p class="sample">例　座席表から「窓側」の行をすべて取り出す。</p><a class="note-return" href="index.html#challenge/data-9">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-24"><h2>結合（データベース）</h2><p>複数の表から、指定した条件に合う行どうしをつないで一つの表を作る操作。</p><p class="sample">例　販売表と商品表を商品番号でつなぎ、販売数の隣に商品名を表示する。</p><a class="note-return" href="index.html#challenge/data-23">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-25"><h2>欠損値</h2><p>本来記録されるはずの値が、未回答や測定失敗などで抜けているもの。</p><p class="sample">例　読書時間の空欄を一律0分にすると、実際に0分だった人と区別できなくなる。</p><a class="note-return" href="index.html#challenge/data-17">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-26"><h2>分散</h2><p>各値と平均値との差を2乗して平均した、ばらつきの指標。</p><p class="sample">例　2、4、6 の平均は4。偏差の2乗は4、0、4で、分散は 8/3。</p><a class="note-return" href="index.html#challenge/data-16">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-27"><h2>クロス集計</h2><p>二つ以上の項目を組み合わせ、該当する人数や件数などを集計すること。</p><p class="sample">例　学年を行、通学手段を列にすると、各学年の電車通学の人数を比較できる。</p><a class="note-return" href="index.html#challenge/data-18">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-28"><h2>移動平均</h2><p>一定の区間にある値の平均を、区間をずらしながら順に求めたもの。</p><p class="sample">例　3日間の移動平均なら、まず1〜3日目の平均を求め、次は2〜4日目を使う。</p><a class="note-return" href="index.html#challenge/data-19">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-29"><h2>因果関係</h2><p>ある要因の変化が、別の事柄に変化を起こす関係。</p><p class="sample">例　日傘の売上と冷たい飲み物の売上が一緒に増えても、両方とも気温の影響かもしれない。</p><a class="note-return" href="index.html#challenge/data-14">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-30"><h2>箱ひげ図</h2><p>中央値や四分位数などを使って、分布の位置やばらつきを比べる図。</p><p class="sample">例　箱の両端は第1・第3四分位数。箱の幅を数値軸で読むと、中央約50％のデータの広がりがわかる。</p><a class="note-return" href="index.html#challenge/data-28">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-3-31"><h2>回帰直線</h2><p>一つの変数の値から、もう一つの変数の値を直線で予測するために当てはめた線。</p><p class="sample">例　予測式が y ＝ 2x ＋ 2 なら、x ＝ 4 の予測値は10。実測値が12なら残差は2。</p><a class="note-return" href="index.html#challenge/data-27">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section>
+ <h2>他の分野を読む</h2><div class="note-grid"><a class="note-link" href="learn-terms-society.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAB8klEQVR42u2ZzU0EMQyFtwdEC4gSKIE7DXDYHigCiQtcVrTAnRNlUMFK0AOXoBwseb12bE9ehhk0kd5hf2bmfU5sR5ndbhvbWN64vH0pqzGaVfYZVw+lzGr85rWU6/2xC4T/DwqgmSXtP8vJZykLyjNPgpqvZqXuv5/PpEFpIPIZ3LhUl3lpWg4NgBSdEfgMaOaruWPJARBE/T4K0Z3ELfMkbeloAPK3CAQEIGP+4vFwIis3JIiEePook8uuGf1I5KcAVFUAOETWvLbmqziQBwED4NGnB0TWvAaTAYBBUJNq1fgogNcr4LPAuyxFEAUgc4QLlswSIAqhJXAGoAqyjOQ+JwKgmdEArK7Me8IQAC8ZPcMRAC2Rq59uAD4LlniSeuYzlQgGwGeCw2STmCI9C0C9UQsiUha1ZfOnABIkW1rrta2ZgwJ4EF40pwJYFWhSL0ACULOyrqM+YEV/MkALIpLMKIDUXuju7adEILyNmtwqaNfxLgyJvgXgzcQiAKpxKQlhgVhJa20XpGDRJxCtIrVAWmu+ZdyrPF0AEQhSa3c5q3k55E2jAAjzEADryCNiMGJ8WOSjJ9A9xodGvucIPXJsiDp+h5vv0fD3ACOhhr+BGTEzq3q1tAgo/qD3rwLXrEtq9QCrq0j/AmD1SbyNbZyPXxFZ31HpDS8VAAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><span><b>情報社会の問題解決の用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-design.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u2ZMU7EQAwAr+QTSJQ8hB/Q8QE6KiquhQaJigZR8Yl0/IAnICQqfkABzSKjOHKM12tnvTlAa8lS7nLKzji+ze3eZtOjR4//HQfDdeoClbF3dprS8/Y74RjSDI/pGawVPOTn7XFZgILzpBf2Zq0AwJsEtDtQgjwc7sJEpOq7BOh3IAdrTa+QBu8WKIHT967en9TzmgwdV4J3V59XPgeRXs9nr0GCvj4ZUrEAVELq+0XVzw2KgAA+BRyPIngewDHgGEVKLRbSOiZ4QQAlEJgLoARch7dbGDwV4PA/BISkAlJSASoR3joSfAuB6Zqtqs8H0yT4d8ACD7kKPB28ZhaywIcJzEBvtiJIrqqW82F9n5t5EHwKOB5FNGhLhvZ9rvoIzAVqJCzzfbyAkLUCKFHdOmsLYFCR6urnZqCchBeefp5G5NohK1CahTwtM/V+QSJMQHsOeMF5y3ABOm03E8B8uNQfThz46OKluJILE9CexACOAccokhMAcJ6WpWjVLoAkgPCSgCQx9fsYFolqeKuAlNLvJAAtCbylj1k2k4gUoNXmAjTDBEoSufaR+l+rfnMJyyxkhbcKLJbQ1sTac8C6S2eFD7kL2vLSC+8BrxbQJDQRScoDvP94HycgbStqW4i5nbmdCkTsjVrBeYYJ1O5O7/wOeEV+vcCSf2hWn4FaxJ+Gt8j0/4V79PDFF5mceMyLkNpdAAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><span><b>情報デザインの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-program.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABHklEQVR42u2ZwQ3CMAxFOwyjMECX4cAAILEDV/ZgCXbgxAlx4EBQD0FWRB3bIbFT/KV/aZX0v6Zx03QYXC6XWe3HZ3AAzfDRxZ2tV4fQyjB4arOhcyDFd/y0fTV3hIgZROE1gkNDADKElfDpaBQBQHGPOYADLGEOdAlg0f8FcDkHEz5uHnKA+03fDrB4ADjJ0nO78foxtU1TgLRKSAByENUAvpW5ufA5AAyiCgAlAAbAgfg5APXCWHhOX9UBcuExAEp/KiNABVAZAe4ELgmvUoUod1+9CmHPrwTA1JuY+/hUexNPDSVrF2r1qb4WkgKYWcxNDa1Y/ElpKbxofzTuCGgHZ4WHEHBLw/zHPBS2N2M29BxI1z/ZugdwuVz29QYDzzo0TGCFiQAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><span><b>プログラミングの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a></div>
+ <div class="note-bottom"><a href="learn.html">解説一覧へ</a><a href="index.html#home">今日の5問へ →</a></div></article>
+<div class="note-share" hidden><button type="button" id="shareLesson">このページを共有</button><span role="status"></span><input hidden readonly aria-label="ページのURL"></div></main><script>
+// 解答は通常の details としても読める。ミニ解説は学習履歴に書き込まない。
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('button[data-mini]')
+ if(!b)return
+ const box=b.closest('.note-quiz')
+ if(!box)return
+ const right=b.dataset.mini===box.dataset.correct
+ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ const p=box.querySelector('.note-verdict')
+ p.textContent=right?'正解！':'もう一度考えてみよう。'
+ p.dataset.right=String(right)
+ box.querySelector('details').open=right
+})
+
+// 公開記事だけに共有操作を追加。URLパラメータは転送しない。
+if(typeof document.querySelector==='function'&&document.querySelector('.note-share')?.querySelector&&
+   /^https?:$/.test(location.protocol)&&!/(^|\.)(localhost|chatgpt\.site)$/.test(location.hostname)){
+ const row=document.querySelector('.note-share')
+ row.hidden=false
+ row.querySelector('button').addEventListener('click',async()=>{
+  const url=new URL(location.href)
+  url.search=''
+  if(!/^#term-\d+-\d+$/.test(url.hash))url.hash=''
+  const status=row.querySelector('[role=status]')
+  try{
+   if(navigator.share){await navigator.share({title:document.title,url:url.href});return}
+   await navigator.clipboard.writeText(url.href);status.textContent='リンクをコピーしました。'
+  }catch(e){
+   if(e.name==='AbortError')return
+   const box=row.querySelector('input')
+   box.hidden=false;box.value=url.href;box.focus();box.select();status.textContent='リンクを選択してコピーできます。'
+  }
+ })
+}
+
+</script>
+</body></html>

@@ -1,0 +1,160 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153444">
+  <title>情報デザインの用語集｜情報Ⅰの用語と具体例｜BitPrep</title>
+  <meta name="description" content="情報デザインで学ぶ32語を、意味と具体例で確認できます。ビット、バイト、標本化など、気になる言葉の関連問題に挑戦しましょう。">
+  <meta property="og:site_name" content="BitPrep">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="情報デザインの用語集｜情報Ⅰの用語と具体例｜BitPrep">
+  <meta property="og:description" content="情報デザインで学ぶ32語を、意味と具体例で確認できます。ビット、バイト、標本化など、気になる言葉の関連問題に挑戦しましょう。">
+  <meta property="og:image" content="{{ '/social.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="海辺を走る猫の列車とBitPrepの情報Ⅰ無料教材">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ '/learn-terms-design.html' | absolute_url }}">
+  <meta property="og:url" content="{{ '/learn-terms-design.html' | absolute_url }}">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR42mNgGAWDCRhl//+PjOlu9oA5AF0SG6aGpTjNHBIOIMUhJJs1pBxATTzqgMHvAHRAjKGk6Bl1wKgDKHIAMeJEO0Ax+MZ/ECYlC5EaMsgYZh9ZDsAHyHYAKQUSNRyAsxaDuYzU6CDF11h9PmgcQG3HkGzpoHIALseQgqnWpB5wB4yCYQ0ARFhhce6IZ0IAAAAASUVORK5CYII=">
+  <style>
+/* 駅の掲示板・ミニ解説。単体ページでも同じ紙面を使う。 */
+.note-site{margin:0;background:#f8f9f5;color:#112b39;--ink:#112b39;--muted:#4b626b;--border:#153444;--paper:#fff;--well:#edf4f0;--stub:#fff8dc;--line:#d3ddda;--accent:#00636c;--vermilion:#b63419;font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+.note-site *{box-sizing:border-box}
+.note-site a,.reader a{text-decoration:none;color:inherit}
+.note-site a:focus-visible,.note-site button:focus-visible,.note-site summary:focus-visible{outline:3px solid #ce4218;outline-offset:3px}
+.note-site main{width:min(92%,1000px);margin:12px auto 64px}
+.note-site img,.reader img,.platform-note img{image-rendering:pixelated}
+.note-top{border-bottom:2px solid var(--border);background:white}
+.note-top>div{margin:auto;max-width:1000px;display:flex;width:92%;gap:16px;align-items:center;min-height:68px}
+.note-top a{display:inline-flex;align-items:center;font-size:14px;font-weight:750;min-height:44px;gap:8px}
+.note-top a:first-child{margin-right:auto}
+.note-top a img:first-child{width:36px;height:36px}
+.note-top a img+img{width:117px;height:27px}
+.reader{max-width:780px;margin:auto;text-align:left;line-height:1.85;font-size:clamp(16px,1.52vw,18px);overflow-wrap:anywhere}
+.reader.note-hub{max-width:1000px}
+.reader>header{display:flex;align-items:center;gap:clamp(14px,3vw,28px);padding:22px 0;border-top:4px solid var(--border);border-bottom:2px solid var(--border);margin:8px 0 24px}
+.reader>header>img{width:clamp(60px,11vw,110px);height:clamp(60px,11vw,92px);object-fit:contain}
+.reader>header b{font-size:.82em;color:var(--accent);letter-spacing:.05em}
+.reader h1{margin:4px 0 0;font-size:clamp(1.42rem,3vw,2.15rem);font-weight:850;line-height:1.4}
+.reader h2{line-height:1.5;font-size:clamp(1.2rem,2.3vw,1.5rem);margin:34px 0 12px;letter-spacing:.02em}
+.reader p{margin:0 0 16px}
+.reader .note-lead{font-weight:600}
+.reader .note-return,.reader .note-bottom a,.platform-note>div>a{color:var(--accent);font-size:.9rem;font-weight:750;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+.reader .note-bottom,.platform-note>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.reader .note-bottom{margin-top:40px;border-top:2px solid var(--border);padding-top:14px}
+.note-table,.reader pre{max-width:100%;overflow-x:auto;margin:22px 0;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.reader pre{color:#fff;background:#133343;padding:18px;font-size:.95em;white-space:pre;line-height:1.85}
+.reader table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:clamp(.91rem,1.5vw,1.05rem)}
+.reader table th,.reader table td{padding:10px 13px;text-align:center;border:1px solid var(--line);color:inherit}
+.reader table th{background:var(--well)}
+.reader table th[scope=col]{background:#153444;color:white;border-color:#42606b}
+.reader table tr:last-child td{background:var(--stub);font-weight:bold}
+.reader ol{list-style:decimal;padding-left:1.7em}
+.reader ol li{padding:3px 0 9px 4px}
+.reader li::marker{font-weight:850;color:var(--accent)}
+.reader aside{display:flex;gap:16px;align-items:flex-start;background:var(--stub);border-block:1px dashed var(--border);padding:18px}
+.reader aside img{width:44px;height:44px}
+.reader aside b{color:var(--vermilion)}
+.reader aside p,.note-word p{margin:4px 0}
+.note-quiz{padding:clamp(14px,3vw,26px);margin-top:32px;border:2px solid var(--border);border-radius:5px;background:var(--paper);box-shadow:4px 4px 0 var(--border)}
+.reader .note-quiz h2{margin-top:0}
+.note-choices,.note-actions,.term-list,.note-after{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.note-choices button,.reader .note-actions a{font:inherit;font-weight:750;padding:11px 16px;min-height:48px;text-align:center;background:var(--paper);border:1.5px solid var(--border);border-radius:4px;color:var(--ink);cursor:pointer}
+.note-choices button{flex:1 0 auto}
+.note-choices button[aria-pressed=true],.reader .note-actions a:first-child{background:#00636c;color:#fff;border-color:#00545c}
+.reader .note-verdict{color:var(--vermilion);margin:10px 0 0;font-weight:800}
+.reader .note-verdict[data-right=true]{color:var(--accent)}
+.reader .note-quiz summary{color:var(--accent);font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}
+.note-actions{margin:24px 0 40px}
+.term-list{gap:4px 12px;border-block:1px solid var(--line);padding:12px 0}
+.reader .term-list a{padding:7px 6px;color:var(--accent);font-size:16px;text-decoration:underline;text-underline-offset:5px}
+.note-word{scroll-margin:1em;padding:22px 0;border-bottom:1px dashed var(--line)}
+.note-word:target{border-top:4px solid var(--accent)}
+.reader .note-word h2{margin-top:0}
+.note-word .sample{color:var(--muted)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.note-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:12px 4px;min-height:86px}
+.note-link>img{width:66px;height:56px;object-fit:contain}
+.note-link b,.note-link small{display:block;line-height:1.6}
+.note-link small{font-size:.87rem;color:var(--muted)}
+.note-link i{margin-left:auto;color:var(--accent);font:700 1.6rem Arial,sans-serif}
+.platform-note{margin-top:44px}
+.platform-note h2{font-size:clamp(1.25rem,1.95vw,1.62rem)}
+.platform-note>div>a{margin:0;gap:6px}
+.platform-note .note-link{background:var(--well);padding:12px 18px;border-block:1.5px solid var(--border);margin-top:8px}
+.platform-note .note-link b{font-size:1.12rem}
+.note-after{align-items:center;justify-content:space-between;margin:16px 0 6px;gap:12px}
+.note-after img{width:30px;height:28px;object-fit:contain}
+.note-after .under-link,.share-one{min-height:44px}
+.challenge-pass{display:flex;align-items:center;gap:20px;background:var(--stub);padding:20px;border-block:2px dashed var(--border);margin:20px auto}
+.challenge-pass img{width:60px;max-width:20%;object-fit:contain}
+.challenge-pass p{margin:6px 0 0}
+textarea.share-text{width:100%;font:inherit;line-height:1.6;margin:12px 0 6px;padding:10px;color:var(--ink);background:var(--well);border:1px solid var(--line);resize:vertical}
+@media(hover:hover){.reader a:hover,.platform-note a:hover,.note-top a:hover{color:var(--vermilion)}.note-choices button:hover,.reader .note-actions a:hover{box-shadow:0 3px 0 var(--border)}}
+@media(max-width:740px){.note-grid{grid-template-columns:1fr}.note-top>div{gap:10px;min-height:60px}.note-top a{font-size:13px}.note-top a img+img{width:91px;height:21px}.note-top a img:first-child{width:28px;height:28px}.note-link>img{width:50px;height:48px}.note-link{gap:10px}.note-actions a{width:100%}.reader aside{gap:10px;padding:14px}.reader aside img{width:32px;height:32px}.reader table th,.reader table td{padding:9px 7px}.reader .note-bottom a{margin-right:0}.challenge-pass{padding:14px;gap:12px}.platform-note .note-link{padding:12px 6px}}
+@media(max-width:375px){.note-top a:last-child{display:none}.reader>header{gap:9px}.reader>header b{font-size:.75rem}}
+@media print{.note-top,.note-return,.note-actions,.note-bottom,.note-link,.note-choices,.term-list{display:none!important}.note-word,.note-quiz,.note-table{break-inside:avoid}}
+.note-share{max-width:780px;margin:18px auto;font-size:15px}
+.note-share button,.note-share input{color:var(--accent);font:inherit;background:var(--paper);padding:10px 15px;margin-right:12px;min-height:44px;border:1px solid;border-radius:4px}
+.note-share button{cursor:pointer;font-weight:bold}
+.note-share input{width:100%;margin-top:8px}
+@media print{.note-share{display:none}}
+
+</style>
+  <noscript><style>.note-choices{display:none}</style></noscript>
+</head><body class="note-site">
+<nav class="note-top" aria-label="メイン"><div>
+ <a href="index.html#home" aria-label="BitPrep ホーム"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAoUlEQVR42mNgGAWkAl4h2/+0UIuiiViNpKhF0QQCxGgmRS2GJnSNYPG/n8AYRQyLWqItQNYIMxwZ41JLkgUwjcRYAFM78D44f+8PiiH4LIDJgfQQHQfDxIKGaRCMxWAUDFVHtg+wuRibj0i2AJcl2DBMPdEWkGIJsuEkFRcwjX+8bAhiol2PzSf4DP6fbYgVk2wJLkxzC8iqD3BZQIrc8AIABrOzOIkM+n0AAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAAASCAYAAAD15uiRAAAAj0lEQVR42u3XwQ2AIAwF0K7gIi7AGq7g/ncveCV6sL/9Nkp+Ey4g/vhIAG1Zt+5pdqljb31sBlY09zMlOBIcOv703upcwc0K5+1H57NyvVsDuoUIjg0XDciO0z+MvAC3fsGR4LLBVYeOdx66QIITHBcu+rzg3oJjHQ5ZeBZE9ppUfh2ZHk71s189wQlOhcCd4EVepm2H5FUAAAAASUVORK5CYII=" alt="BitPrep"></a>
+ <a href="index.html#cards">用語カード</a><a href="index.html#rail">ゲーム</a><a href="index.html#guide">使い方</a>
+</div></nav>
+<main><article id="overview" class="reader"><a class="note-return" href="learn.html">← 解き方と用語集一覧</a>
+ <header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u2ZMU7EQAwAr+QTSJQ8hB/Q8QE6KiquhQaJigZR8Yl0/IAnICQqfkABzSKjOHKM12tnvTlAa8lS7nLKzji+ze3eZtOjR4//HQfDdeoClbF3dprS8/Y74RjSDI/pGawVPOTn7XFZgILzpBf2Zq0AwJsEtDtQgjwc7sJEpOq7BOh3IAdrTa+QBu8WKIHT967en9TzmgwdV4J3V59XPgeRXs9nr0GCvj4ZUrEAVELq+0XVzw2KgAA+BRyPIngewDHgGEVKLRbSOiZ4QQAlEJgLoARch7dbGDwV4PA/BISkAlJSASoR3joSfAuB6Zqtqs8H0yT4d8ACD7kKPB28ZhaywIcJzEBvtiJIrqqW82F9n5t5EHwKOB5FNGhLhvZ9rvoIzAVqJCzzfbyAkLUCKFHdOmsLYFCR6urnZqCchBeefp5G5NohK1CahTwtM/V+QSJMQHsOeMF5y3ABOm03E8B8uNQfThz46OKluJILE9CexACOAccokhMAcJ6WpWjVLoAkgPCSgCQx9fsYFolqeKuAlNLvJAAtCbylj1k2k4gUoNXmAjTDBEoSufaR+l+rfnMJyyxkhbcKLJbQ1sTac8C6S2eFD7kL2vLSC+8BrxbQJDQRScoDvP94HycgbStqW4i5nbmdCkTsjVrBeYYJ1O5O7/wOeEV+vcCSf2hWn4FaxJ+Gt8j0/4V79PDFF5mceMyLkNpdAAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><div><b>情報Ⅰ　／　分野別の用語集</b><h1>情報デザインの用語集</h1></div></header>
+ <p class="note-lead">情報デザインで学ぶ32語を、意味と具体例で確認できます。ビット、バイト、標本化など、気になる言葉の関連問題に挑戦しましょう。</p>
+ <div class="note-actions"><a href="index.html#cards">用語カードで覚える</a><a href="index.html#bank/1">分野の短問へ</a></div>
+ <nav class="term-list" aria-label="用語の目次"><a href="#term-1-0">ビット</a><a href="#term-1-1">バイト</a><a href="#term-1-2">標本化</a><a href="#term-1-3">量子化</a><a href="#term-1-4">符号化</a><a href="#term-1-5">階調</a><a href="#term-1-6">加法混色</a><a href="#term-1-7">フレームレート</a><a href="#term-1-8">可逆圧縮</a><a href="#term-1-9">ランレングス圧縮</a><a href="#term-1-10">ラスタ形式</a><a href="#term-1-11">ベクタ形式</a><a href="#term-1-12">アクセシビリティ</a><a href="#term-1-13">近接</a><a href="#term-1-14">ピクトグラム</a><a href="#term-1-15">ユーザビリティ</a><a href="#term-1-16">色深度</a><a href="#term-1-17">インデックスカラー</a><a href="#term-1-18">画素密度</a><a href="#term-1-19">複合参照</a><a href="#term-1-20">画素</a><a href="#term-1-21">解像度</a><a href="#term-1-22">RGB</a><a href="#term-1-23">非可逆圧縮</a><a href="#term-1-24">圧縮率</a><a href="#term-1-25">サンプリング周波数</a><a href="#term-1-26">量子化ビット数</a><a href="#term-1-27">固定長符号</a><a href="#term-1-28">可変長符号</a><a href="#term-1-29">相対参照</a><a href="#term-1-30">絶対参照</a><a href="#term-1-31">一貫性</a></nav>
+ <section class="note-word" id="term-1-0"><h2>ビット</h2><p>0か1の二つの状態を区別できる情報量の単位。</p><p class="sample">例　4ビットなら2⁴ ＝ 16通りを表せる。</p><a class="note-return" href="index.html#challenge/design-1">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-1"><h2>バイト</h2><p>この教材では8ビットをまとめた単位。</p><p class="sample">例　24ビットは3バイト。容量を計算するときは最後に単位を確認。</p><a class="note-return" href="index.html#challenge/design-2">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-2"><h2>標本化</h2><p>連続した信号を一定の時間間隔などで取り出す操作。</p><p class="sample">例　8,000 Hzなら1秒に8,000回の値を取り出す。</p><a class="note-return" href="index.html#challenge/design-5">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-3"><h2>量子化</h2><p>取り出した値を、決められた有限個の段階に近似する操作。</p><p class="sample">例　8ビットなら256段階。段階を増やすと丸めの誤差を小さくできる。</p><a class="note-return" href="index.html#challenge/design-6">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-4"><h2>符号化</h2><p>文字や値などを、規則に従って符号に対応させること。</p><p class="sample">例　Aを0、Bを10、Cを11とすると、ABは010。</p><a class="note-return" href="index.html#challenge/design-19">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-5"><h2>階調</h2><p>明るさや色の濃さを何段階で表すかを示すもの。</p><p class="sample">例　RGB各色8ビットなら各256段階、全体では256³色。</p><a class="note-return" href="index.html#challenge/design-3">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-6"><h2>加法混色</h2><p>光を重ねて色をつくる方法。光の三原色は赤・緑・青。</p><p class="sample">例　赤と緑の光を同じ強さで重ねると黄になる。</p><a class="note-return" href="index.html#challenge/design-12">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-7"><h2>フレームレート</h2><p>動画の1秒あたりの画像枚数。単位はfps。</p><p class="sample">例　30 fpsの動画10秒分は300枚。</p><a class="note-return" href="index.html#challenge/design-8">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-8"><h2>可逆圧縮</h2><p>圧縮後に、元のデータを完全に復元できる方式。</p><p class="sample">例　プログラムなど1ビットの違いも許されないデータに向く。</p><a class="note-return" href="index.html#challenge/design-9">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-9"><h2>ランレングス圧縮</h2><p>連続する記号と、その繰り返し数の組で表現する方式。</p><p class="sample">例　AAAABBB は A4、B3。記号が頻繁に変わると逆に大きくなる場合がある。</p><a class="note-return" href="index.html#challenge/design-10">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-10"><h2>ラスタ形式</h2><p>画素を格子状に並べ、各点の色を記録する形式。</p><p class="sample">例　写真のように色の変化が細かい絵に向く。</p><a class="note-return" href="index.html#challenge/design-13">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-11"><h2>ベクタ形式</h2><p>線や曲線などを、座標や数式による図形データとして表す形式。</p><p class="sample">例　ロゴを拡大しても表示サイズに合わせて線を描き直せる。</p><a class="note-return" href="index.html#challenge/design-13">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-12"><h2>アクセシビリティ</h2><p>様々な特性や利用環境の人が情報にアクセスし、利用できる度合い。</p><p class="sample">例　状態を色だけで区別せず、記号や文字も添える。</p><a class="note-return" href="index.html#challenge/design-14">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-13"><h2>近接</h2><p>関連する要素を近くに置き、一つのまとまりとして見せる原則。</p><p class="sample">例　写真と対応する説明文の間を、次の写真までの間より狭くする。</p><a class="note-return" href="index.html#challenge/design-15">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-14"><h2>ピクトグラム</h2><p>対象や動作を簡潔な図で伝える視覚記号。</p><p class="sample">例　階段やエレベーターの場所を示す案内図。</p><a class="note-return" href="index.html#challenge/design-17">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-15"><h2>ユーザビリティ</h2><p>ある利用者が目的を正確に、効率よく、満足して達成できる度合い。</p><p class="sample">例　予約完了までの時間、成功率、使った感想を組み合わせて調べる。</p><a class="note-return" href="index.html#challenge/design-18">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-16"><h2>色深度</h2><p>1画素の色を表すために使うビット数。</p><p class="sample">例　RGB各8ビットの画像なら、色深度は24ビット。</p><a class="note-return" href="index.html#challenge/design-23">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-17"><h2>インデックスカラー</h2><p>色の対応表を用意し、各画素をその表の番号で表す方式。</p><p class="sample">例　16色の表があれば、各画素は4ビットの番号で表せる。</p><a class="note-return" href="index.html#challenge/design-22">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-18"><h2>画素密度</h2><p>一定の長さに並ぶ画素数。ppiは1インチ当たりの画素数を表す。</p><p class="sample">例　横600画素を1インチ当たり300画素で印刷すると横2インチになる。</p><a class="note-return" href="index.html#challenge/design-27">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-19"><h2>複合参照</h2><p>表計算で、セルの行か列のどちらかだけを固定する参照。</p><p class="sample">例　A$2 は行を固定し、$A2 は列を固定する。</p><a class="note-return" href="index.html#challenge/design-25">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-20"><h2>画素</h2><p>デジタル画像を構成する一つ一つの点。ピクセルともいう。</p><p class="sample">例　横640、縦480の画像は 640 × 480 ＝ 307,200 個の点でできている。</p><a class="note-return" href="index.html#challenge/design-7">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-21"><h2>解像度</h2><p>画像の細かさを表す尺度。画素数や単位長さあたりの画素数で示す。</p><p class="sample">例　横と縦の画素数をそれぞれ2倍にすると、画像全体の画素数は4倍になる。</p><a class="note-return" href="index.html#challenge/design-23">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-22"><h2>RGB</h2><p>赤、緑、青の3色の光の強さで色を表す方式。</p><p class="sample">例　各色を0〜255で表すとき、(255, 255, 0) は赤と緑を重ねた黄色。</p><a class="note-return" href="index.html#challenge/design-24">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-23"><h2>非可逆圧縮</h2><p>一部の情報を捨ててデータ量を減らすため、元のデータを完全には復元できない圧縮。</p><p class="sample">例　写真をJPEGの一般的な設定で保存すると、細かな色の違いなどが省かれる。</p><a class="note-return" href="index.html#challenge/design-9">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-24"><h2>圧縮率</h2><p>ここでは、圧縮後のデータ量を圧縮前のデータ量で割った割合。</p><p class="sample">例　100 KB が 25 KB なら圧縮率は25％。減少した割合を問われたら75％。</p><a class="note-return" href="index.html#challenge/design-11">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-25"><h2>サンプリング周波数</h2><p>音などの連続した信号を1秒間に何回測るかを示す値。</p><p class="sample">例　44.1 kHz で2秒録音すると、1チャンネルあたり 88,200 回測定する。</p><a class="note-return" href="index.html#challenge/design-26">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-26"><h2>量子化ビット数</h2><p>音の大きさなど、1回分の測定値を何ビットで表すかを示す値。</p><p class="sample">例　8ビットなら 2⁸ ＝ 256 段階、16ビットなら 65,536 段階。</p><a class="note-return" href="index.html#challenge/design-6">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-27"><h2>固定長符号</h2><p>すべての記号を同じ長さのビット列で表す方式。</p><p class="sample">例　異なる駅が9つなら3ビットの8通りでは足りず、4ビットあれば足りる。</p><a class="note-return" href="index.html#challenge/design-31">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-28"><h2>可変長符号</h2><p>記号ごとに異なる長さのビット列を使える方式。</p><p class="sample">例　Aを0、Bを10、Cを11とすると、AAB は 0010 の4ビットで表せる。</p><a class="note-return" href="index.html#challenge/design-30">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-29"><h2>相対参照</h2><p>表計算で数式をコピーすると、コピー先に合わせて参照先もずれる指定。</p><p class="sample">例　B2 の「=A2*2」を B3 へコピーすると「=A3*2」になる。</p><a class="note-return" href="index.html#challenge/design-25">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-30"><h2>絶対参照</h2><p>表計算で数式をコピーしても、参照する行と列を固定する指定。</p><p class="sample">例　単価が B1 にあるとき「=A3*$B$1」を下にコピーしても、単価は常に B1 を参照する。</p><a class="note-return" href="index.html#challenge/design-25">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section><section class="note-word" id="term-1-31"><h2>一貫性</h2><p>同じ役割のものには、共通の見た目や操作方法を使うという設計の原則。</p><p class="sample">例　どのページでも「保存」が同じ形で同じ場所にあれば、次に押す場所がわかる。</p><a class="note-return" href="index.html#challenge/design-28">関連問題を解く →</a><a class="note-return" href="#overview">目次へ ↑</a></section>
+ <h2>他の分野を読む</h2><div class="note-grid"><a class="note-link" href="learn-terms-society.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAB8klEQVR42u2ZzU0EMQyFtwdEC4gSKIE7DXDYHigCiQtcVrTAnRNlUMFK0AOXoBwseb12bE9ehhk0kd5hf2bmfU5sR5ndbhvbWN64vH0pqzGaVfYZVw+lzGr85rWU6/2xC4T/DwqgmSXtP8vJZykLyjNPgpqvZqXuv5/PpEFpIPIZ3LhUl3lpWg4NgBSdEfgMaOaruWPJARBE/T4K0Z3ELfMkbeloAPK3CAQEIGP+4vFwIis3JIiEePook8uuGf1I5KcAVFUAOETWvLbmqziQBwED4NGnB0TWvAaTAYBBUJNq1fgogNcr4LPAuyxFEAUgc4QLlswSIAqhJXAGoAqyjOQ+JwKgmdEArK7Me8IQAC8ZPcMRAC2Rq59uAD4LlniSeuYzlQgGwGeCw2STmCI9C0C9UQsiUha1ZfOnABIkW1rrta2ZgwJ4EF40pwJYFWhSL0ACULOyrqM+YEV/MkALIpLMKIDUXuju7adEILyNmtwqaNfxLgyJvgXgzcQiAKpxKQlhgVhJa20XpGDRJxCtIrVAWmu+ZdyrPF0AEQhSa3c5q3k55E2jAAjzEADryCNiMGJ8WOSjJ9A9xodGvucIPXJsiDp+h5vv0fD3ACOhhr+BGTEzq3q1tAgo/qD3rwLXrEtq9QCrq0j/AmD1SbyNbZyPXxFZ31HpDS8VAAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><span><b>情報社会の問題解決の用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-program.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABHklEQVR42u2ZwQ3CMAxFOwyjMECX4cAAILEDV/ZgCXbgxAlx4EBQD0FWRB3bIbFT/KV/aZX0v6Zx03QYXC6XWe3HZ3AAzfDRxZ2tV4fQyjB4arOhcyDFd/y0fTV3hIgZROE1gkNDADKElfDpaBQBQHGPOYADLGEOdAlg0f8FcDkHEz5uHnKA+03fDrB4ADjJ0nO78foxtU1TgLRKSAByENUAvpW5ufA5AAyiCgAlAAbAgfg5APXCWHhOX9UBcuExAEp/KiNABVAZAe4ELgmvUoUod1+9CmHPrwTA1JuY+/hUexNPDSVrF2r1qb4WkgKYWcxNDa1Y/ElpKbxofzTuCGgHZ4WHEHBLw/zHPBS2N2M29BxI1z/ZugdwuVz29QYDzzo0TGCFiQAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><span><b>プログラミングの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-data.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABvklEQVR42u2ZP0pEMRCH9wDWegCPIFgpgmDjMSzEg3gCKwVPoLWNWNl6DRuLrRZsI1HymDfMTCbJJHmRN/Br3rLL9+XP5IXdbNZaa62m9X136EKGhh9OAMMPJbBoeAmKAk+Fd88HrsvIWsBXFeAApcDvP17uOSoYPqQrvAYcBoLjVFs22iUzQe6eyMCZqA4e27jU76QImO0Bqw05E/i8/cvb/izmApbwOQKLO4CaCdQ6PbsJaMGkvo4Frk6O2wjkgON4WG3M9kDSkhDaIgfqtq/sZ4sQoIBDXrbOXX98zZ5RQu0EwqZ8OJ0CwT1wLFCou0AqfDcJSgAuAQk2FCdRtJRy2iIWkEYfFiWAJYrBOREsoBl9Cb54FlLfFjkBbvQ5ePwsexZqCsTgbQXCmn6/mCVXIAV+0QLVN7KlgAco6UJdBbRtlOtA5V0oUwCfA9IsSPDF54CFQKoEB99cAM9CkIDBwBg++13ISkAjoYG/OTv6TVcB6j4QhGL3gd39eZrEBITAowIAHCb3RubBYdQSuS9zlndiD4oFohJaEMuECzxOAE2S6CEgJUtiafWvJYYR4CSGEoASOEP91zy8AFU/lA7aDCKH73EAAAAASUVORK5CYII=" class="pixel" loading="lazy" alt=""><span><b>ネットワークとデータの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a></div>
+ <div class="note-bottom"><a href="learn.html">解説一覧へ</a><a href="index.html#home">今日の5問へ →</a></div></article>
+<div class="note-share" hidden><button type="button" id="shareLesson">このページを共有</button><span role="status"></span><input hidden readonly aria-label="ページのURL"></div></main><script>
+// 解答は通常の details としても読める。ミニ解説は学習履歴に書き込まない。
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('button[data-mini]')
+ if(!b)return
+ const box=b.closest('.note-quiz')
+ if(!box)return
+ const right=b.dataset.mini===box.dataset.correct
+ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ const p=box.querySelector('.note-verdict')
+ p.textContent=right?'正解！':'もう一度考えてみよう。'
+ p.dataset.right=String(right)
+ box.querySelector('details').open=right
+})
+
+// 公開記事だけに共有操作を追加。URLパラメータは転送しない。
+if(typeof document.querySelector==='function'&&document.querySelector('.note-share')?.querySelector&&
+   /^https?:$/.test(location.protocol)&&!/(^|\.)(localhost|chatgpt\.site)$/.test(location.hostname)){
+ const row=document.querySelector('.note-share')
+ row.hidden=false
+ row.querySelector('button').addEventListener('click',async()=>{
+  const url=new URL(location.href)
+  url.search=''
+  if(!/^#term-\d+-\d+$/.test(url.hash))url.hash=''
+  const status=row.querySelector('[role=status]')
+  try{
+   if(navigator.share){await navigator.share({title:document.title,url:url.href});return}
+   await navigator.clipboard.writeText(url.href);status.textContent='リンクをコピーしました。'
+  }catch(e){
+   if(e.name==='AbortError')return
+   const box=row.querySelector('input')
+   box.hidden=false;box.value=url.href;box.focus();box.select();status.textContent='リンクを選択してコピーできます。'
+  }
+ })
+}
+
+</script>
+</body></html>

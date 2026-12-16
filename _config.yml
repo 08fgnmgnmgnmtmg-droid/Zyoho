@@ -1,0 +1,5 @@
+title: BitPrep
+lang: ja
+theme: null
+plugins:
+  - jekyll-github-metadata

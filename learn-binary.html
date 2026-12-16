@@ -1,0 +1,165 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153444">
+  <title>2進数と10進数の変換｜情報Ⅰの例題と解説｜BitPrep</title>
+  <meta name="description" content="10進数の45は、2進数で101101です。右端の位は1で、左へ移るたびに2倍。大きい位から順に使うと変換できます。">
+  <meta property="og:site_name" content="BitPrep">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2進数と10進数の変換｜情報Ⅰの例題と解説｜BitPrep">
+  <meta property="og:description" content="10進数の45は、2進数で101101です。右端の位は1で、左へ移るたびに2倍。大きい位から順に使うと変換できます。">
+  <meta property="og:image" content="{{ '/social.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="海辺を走る猫の列車とBitPrepの情報Ⅰ無料教材">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ '/learn-binary.html' | absolute_url }}">
+  <meta property="og:url" content="{{ '/learn-binary.html' | absolute_url }}">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR42mNgGAWDCRhl//+PjOlu9oA5AF0SG6aGpTjNHBIOIMUhJJs1pBxATTzqgMHvAHRAjKGk6Bl1wKgDKHIAMeJEO0Ax+MZ/ECYlC5EaMsgYZh9ZDsAHyHYAKQUSNRyAsxaDuYzU6CDF11h9PmgcQG3HkGzpoHIALseQgqnWpB5wB4yCYQ0ARFhhce6IZ0IAAAAASUVORK5CYII=">
+  <style>
+/* 駅の掲示板・ミニ解説。単体ページでも同じ紙面を使う。 */
+.note-site{margin:0;background:#f8f9f5;color:#112b39;--ink:#112b39;--muted:#4b626b;--border:#153444;--paper:#fff;--well:#edf4f0;--stub:#fff8dc;--line:#d3ddda;--accent:#00636c;--vermilion:#b63419;font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+.note-site *{box-sizing:border-box}
+.note-site a,.reader a{text-decoration:none;color:inherit}
+.note-site a:focus-visible,.note-site button:focus-visible,.note-site summary:focus-visible{outline:3px solid #ce4218;outline-offset:3px}
+.note-site main{width:min(92%,1000px);margin:12px auto 64px}
+.note-site img,.reader img,.platform-note img{image-rendering:pixelated}
+.note-top{border-bottom:2px solid var(--border);background:white}
+.note-top>div{margin:auto;max-width:1000px;display:flex;width:92%;gap:16px;align-items:center;min-height:68px}
+.note-top a{display:inline-flex;align-items:center;font-size:14px;font-weight:750;min-height:44px;gap:8px}
+.note-top a:first-child{margin-right:auto}
+.note-top a img:first-child{width:36px;height:36px}
+.note-top a img+img{width:117px;height:27px}
+.reader{max-width:780px;margin:auto;text-align:left;line-height:1.85;font-size:clamp(16px,1.52vw,18px);overflow-wrap:anywhere}
+.reader.note-hub{max-width:1000px}
+.reader>header{display:flex;align-items:center;gap:clamp(14px,3vw,28px);padding:22px 0;border-top:4px solid var(--border);border-bottom:2px solid var(--border);margin:8px 0 24px}
+.reader>header>img{width:clamp(60px,11vw,110px);height:clamp(60px,11vw,92px);object-fit:contain}
+.reader>header b{font-size:.82em;color:var(--accent);letter-spacing:.05em}
+.reader h1{margin:4px 0 0;font-size:clamp(1.42rem,3vw,2.15rem);font-weight:850;line-height:1.4}
+.reader h2{line-height:1.5;font-size:clamp(1.2rem,2.3vw,1.5rem);margin:34px 0 12px;letter-spacing:.02em}
+.reader p{margin:0 0 16px}
+.reader .note-lead{font-weight:600}
+.reader .note-return,.reader .note-bottom a,.platform-note>div>a{color:var(--accent);font-size:.9rem;font-weight:750;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+.reader .note-bottom,.platform-note>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.reader .note-bottom{margin-top:40px;border-top:2px solid var(--border);padding-top:14px}
+.note-table,.reader pre{max-width:100%;overflow-x:auto;margin:22px 0;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.reader pre{color:#fff;background:#133343;padding:18px;font-size:.95em;white-space:pre;line-height:1.85}
+.reader table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:clamp(.91rem,1.5vw,1.05rem)}
+.reader table th,.reader table td{padding:10px 13px;text-align:center;border:1px solid var(--line);color:inherit}
+.reader table th{background:var(--well)}
+.reader table th[scope=col]{background:#153444;color:white;border-color:#42606b}
+.reader table tr:last-child td{background:var(--stub);font-weight:bold}
+.reader ol{list-style:decimal;padding-left:1.7em}
+.reader ol li{padding:3px 0 9px 4px}
+.reader li::marker{font-weight:850;color:var(--accent)}
+.reader aside{display:flex;gap:16px;align-items:flex-start;background:var(--stub);border-block:1px dashed var(--border);padding:18px}
+.reader aside img{width:44px;height:44px}
+.reader aside b{color:var(--vermilion)}
+.reader aside p,.note-word p{margin:4px 0}
+.note-quiz{padding:clamp(14px,3vw,26px);margin-top:32px;border:2px solid var(--border);border-radius:5px;background:var(--paper);box-shadow:4px 4px 0 var(--border)}
+.reader .note-quiz h2{margin-top:0}
+.note-choices,.note-actions,.term-list,.note-after{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.note-choices button,.reader .note-actions a{font:inherit;font-weight:750;padding:11px 16px;min-height:48px;text-align:center;background:var(--paper);border:1.5px solid var(--border);border-radius:4px;color:var(--ink);cursor:pointer}
+.note-choices button{flex:1 0 auto}
+.note-choices button[aria-pressed=true],.reader .note-actions a:first-child{background:#00636c;color:#fff;border-color:#00545c}
+.reader .note-verdict{color:var(--vermilion);margin:10px 0 0;font-weight:800}
+.reader .note-verdict[data-right=true]{color:var(--accent)}
+.reader .note-quiz summary{color:var(--accent);font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}
+.note-actions{margin:24px 0 40px}
+.term-list{gap:4px 12px;border-block:1px solid var(--line);padding:12px 0}
+.reader .term-list a{padding:7px 6px;color:var(--accent);font-size:16px;text-decoration:underline;text-underline-offset:5px}
+.note-word{scroll-margin:1em;padding:22px 0;border-bottom:1px dashed var(--line)}
+.note-word:target{border-top:4px solid var(--accent)}
+.reader .note-word h2{margin-top:0}
+.note-word .sample{color:var(--muted)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.note-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:12px 4px;min-height:86px}
+.note-link>img{width:66px;height:56px;object-fit:contain}
+.note-link b,.note-link small{display:block;line-height:1.6}
+.note-link small{font-size:.87rem;color:var(--muted)}
+.note-link i{margin-left:auto;color:var(--accent);font:700 1.6rem Arial,sans-serif}
+.platform-note{margin-top:44px}
+.platform-note h2{font-size:clamp(1.25rem,1.95vw,1.62rem)}
+.platform-note>div>a{margin:0;gap:6px}
+.platform-note .note-link{background:var(--well);padding:12px 18px;border-block:1.5px solid var(--border);margin-top:8px}
+.platform-note .note-link b{font-size:1.12rem}
+.note-after{align-items:center;justify-content:space-between;margin:16px 0 6px;gap:12px}
+.note-after img{width:30px;height:28px;object-fit:contain}
+.note-after .under-link,.share-one{min-height:44px}
+.challenge-pass{display:flex;align-items:center;gap:20px;background:var(--stub);padding:20px;border-block:2px dashed var(--border);margin:20px auto}
+.challenge-pass img{width:60px;max-width:20%;object-fit:contain}
+.challenge-pass p{margin:6px 0 0}
+textarea.share-text{width:100%;font:inherit;line-height:1.6;margin:12px 0 6px;padding:10px;color:var(--ink);background:var(--well);border:1px solid var(--line);resize:vertical}
+@media(hover:hover){.reader a:hover,.platform-note a:hover,.note-top a:hover{color:var(--vermilion)}.note-choices button:hover,.reader .note-actions a:hover{box-shadow:0 3px 0 var(--border)}}
+@media(max-width:740px){.note-grid{grid-template-columns:1fr}.note-top>div{gap:10px;min-height:60px}.note-top a{font-size:13px}.note-top a img+img{width:91px;height:21px}.note-top a img:first-child{width:28px;height:28px}.note-link>img{width:50px;height:48px}.note-link{gap:10px}.note-actions a{width:100%}.reader aside{gap:10px;padding:14px}.reader aside img{width:32px;height:32px}.reader table th,.reader table td{padding:9px 7px}.reader .note-bottom a{margin-right:0}.challenge-pass{padding:14px;gap:12px}.platform-note .note-link{padding:12px 6px}}
+@media(max-width:375px){.note-top a:last-child{display:none}.reader>header{gap:9px}.reader>header b{font-size:.75rem}}
+@media print{.note-top,.note-return,.note-actions,.note-bottom,.note-link,.note-choices,.term-list{display:none!important}.note-word,.note-quiz,.note-table{break-inside:avoid}}
+.note-share{max-width:780px;margin:18px auto;font-size:15px}
+.note-share button,.note-share input{color:var(--accent);font:inherit;background:var(--paper);padding:10px 15px;margin-right:12px;min-height:44px;border:1px solid;border-radius:4px}
+.note-share button{cursor:pointer;font-weight:bold}
+.note-share input{width:100%;margin-top:8px}
+@media print{.note-share{display:none}}
+
+</style>
+  <noscript><style>.note-choices{display:none}</style></noscript>
+</head><body class="note-site">
+<nav class="note-top" aria-label="メイン"><div>
+ <a href="index.html#home" aria-label="BitPrep ホーム"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAoUlEQVR42mNgGAWkAl4h2/+0UIuiiViNpKhF0QQCxGgmRS2GJnSNYPG/n8AYRQyLWqItQNYIMxwZ41JLkgUwjcRYAFM78D44f+8PiiH4LIDJgfQQHQfDxIKGaRCMxWAUDFVHtg+wuRibj0i2AJcl2DBMPdEWkGIJsuEkFRcwjX+8bAhiol2PzSf4DP6fbYgVk2wJLkxzC8iqD3BZQIrc8AIABrOzOIkM+n0AAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAAASCAYAAAD15uiRAAAAj0lEQVR42u3XwQ2AIAwF0K7gIi7AGq7g/ncveCV6sL/9Nkp+Ey4g/vhIAG1Zt+5pdqljb31sBlY09zMlOBIcOv703upcwc0K5+1H57NyvVsDuoUIjg0XDciO0z+MvAC3fsGR4LLBVYeOdx66QIITHBcu+rzg3oJjHQ5ZeBZE9ppUfh2ZHk71s189wQlOhcCd4EVepm2H5FUAAAAASUVORK5CYII=" alt="BitPrep"></a>
+ <a href="index.html#cards">用語カード</a><a href="index.html#rail">ゲーム</a><a href="index.html#guide">使い方</a>
+</div></nav>
+<main><article id="overview" class="reader"><a class="note-return" href="learn.html">← 解き方と用語集一覧</a>
+ <header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABICAYAAAByQzKvAAAFH0lEQVR42u2cv2vVUBTH+1+Ii4tTF1FEKAoiaEVwKQqiiIutOHTs7tJBR0VRV9FB6D/goJObHV3diji6qVQwcmJPPO/0/Lg/kty071744muSd3PyOd97cpOXuLBQW2211VZbbbWVb0cXrzWeKqUBoFbYPcM9vbzRin+ukDPgSiCby6fcbSrkAMAUHEDVpEGuNA3AFNjb40v/YGJjgGG9BHnuYTZf7zQW4Bm4BmAOuQJOBWyoAmZguSrggg72IOM2FXAFPN1ZBBWFyuFWwJGANcga3ArYaHfX3zdc0gUEQuXJkL5fqQY4mCtkfXVwJGDq2Es/n4gOjgF8dvtTUwETYABVU0oNroAJrIXHKy1IbBwwrA+dRQBYrrkFTOFagDnkQ+vgPk4sFmBLcwM4F/JYgIcwx+Bwj2zdHwSwBxm3yQU8achvdm40oGNrt7ICHQqwFVNf5his1sLfHuDYX4b5LIKKQuVwUwD3ZY7BAEP2qXig7W9qO69NvTuxrF48SJA1uBJgy6Eh5ihaazE4C/D362eaEFHI1pUcQg29ksMYJXieOYrVWgyCB4hBYqChcFF934uwHBpijuInMwksKhYuBexB9OBSwDRGCs8zRxHAPFhNKXA54FjI/LuaQyXw3ByjA5aCtQ4C1kFNTZE3s7CgWu6lsU3yOTdpuEnDDINLBWxBjoHiOVQzR7ESIQUiBZYLNwV0yrzbqsFYSka/z1BSz15st9o3R44oayEn5yIu1oLly0sA1hztzRImVYOtE4ZUg70rN67Pj1b3Cfp59W2tlQUYt6EKmSVMqgZbwfJlCFhzhbUO1BfglDpcpESkDGeEuPHjV6vmz26zePvl7LqLK/vUJ2DPoV4NHhWydcKQHFMasFR/JYdOohZ7U5oQBwPcsQDHzBK4OaRk0W0GKw3eCYMHgxAR7JCAVz9ebRVbf2MA9w6aH1xosBzw5offM9IAw5OWFHDOdA5igH08vLA0Ez9dhpKWhSgLcshQ0bYBJ/XhYPhXetbM01iAkyHToZYCmDvYrM8jAH66cq5TyLJYyL0DDs2sd2Ex14BBze7W/2F0bzMacElBDAANRA2Dy2is0rJQQd9JNZielQEuStpBquNpy/k+XxYLMxUwHnsW4M7NkQ4OhU+TmFuWchMm9WcdVzJg3kEH+csVNQC6XQh0CpSPEN6P1LcGsm0szpTkz7S9UikxOfl8PQ0w/AtfpnBR7d8ZbqFAu377cjCJM8e1ABWaZjaEmzxNw7kshzzjaBJAFxQ5MXqQu8+JMCzIUd/Zi7lLkAOW8sm62MBOHtw832UsZMcSdA4+JhnJsBGcsB/cPy+BdJRq8n5FSQIMnQLgWMghSQgBryWDQuSfU+LhcOnxwme8/5E8e5BqMQKmkKn6BD4F4THx46Qcer+jRu9ewY5AEuSDBp3HKkGl6q08aM/rUsAYFIdNIUsJGCsRPA4NohQ3B4ulcrCb7/QylO5QCgZrlHcgFmBpXUhypOR64qOTHhMHO+gvG/x6n+6YB6MBCT3oscSfptcAj/oOB33uSxNOZ2iwktst8FZCtBIgOZPvkw99/toBNUrRl2P4E+QSfAmqVE48EPQMriWOLpNOyhJYL/7Jvn3E3TAkYG9bDa4E+MC80sVBp4DQoHhJ0/rlQ//QNO1EqM2vOVQJcMjIwP5HmwVMpWRoD1TTBHhQpKR5gA/U0M+dfeAyCbBXH62kYR94OTv3/zHHvrc6I6FoU8YKWHHhEKOktgGATAHwX8BwCp7nFsX2AAAAAElFTkSuQmCC" class="pixel" loading="lazy" alt=""><div><b>情報Ⅰ　／　ミニ解説 01</b><h1>2進数と10進数の変換</h1></div></header>
+ <p class="note-lead">10進数の45は、2進数で101101です。右端の位は1で、左へ移るたびに2倍。大きい位から順に使うと変換できます。</p>
+ <section><h2>例題</h2><p>45を6桁の2進数で表すと、どの位に1が入るでしょうか。下の表の「残り」を左からたどってみましょう。</p>
+ 
+ <div class="note-table" tabindex="0" role="region" aria-label="2進数と10進数の変換の計算表"><table><tr><th scope="col">位の重み</th><th scope="col">32</th><th scope="col">16</th><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr><tr><th scope="row">使う位</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">残り</th><td>13</td><td>13</td><td>5</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+ <ol><li>45以下で最大の2の累乗は32。32の位に1を書き、45から32を引くと残りは13です。</li><li>16は引けないので0。8と4を順に引くと1が残ります。2は飛ばし、1を引いて終了です。</li><li>使う位を左から読むと101101。1の場所だけ足すと、32＋8＋4＋1＝45に戻ります。</li></ol><aside><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAoUlEQVR42mNgGAWkAl4h2/+0UIuiiViNpKhF0QQCxGgmRS2GJnSNYPG/n8AYRQyLWqItQNYIMxwZ41JLkgUwjcRYAFM78D44f+8PiiH4LIDJgfQQHQfDxIKGaRCMxWAUDFVHtg+wuRibj0i2AJcl2DBMPdEWkGIJsuEkFRcwjX+8bAhiol2PzSf4DP6fbYgVk2wJLkxzC8iqD3BZQIrc8AIABrOzOIkM+n0AAAAASUVORK5CYII=" class="pixel" loading="lazy" alt=""><div><b>ここに注意</b><p>8桁で答える指定なら左に0を2個足して00101101。右に0を1つ足すと値が2倍になります。</p></div></aside></section>
+ <section class="note-quiz" data-correct="1"><h2>1問だけ試してみよう</h2><p>2進数の10110を10進数で表すと？</p>
+ <div class="note-choices"><button type="button" data-mini="0" aria-pressed="false">13</button><button type="button" data-mini="1" aria-pressed="false">22</button><button type="button" data-mini="2" aria-pressed="false">26</button></div>
+ <p class="note-verdict" aria-live="polite"></p><details><summary>答えと考え方</summary><p><strong>22</strong>　左から16、8、4、2、1の位です。1が立つ16、4、2を足すので22です。</p></details>
+ </section><div class="note-actions"><a href="index.html#challenge/program-1.program-31.program-32">関連する3問を解く →</a><a href="index.html#ride/0">ランプで2進数を作る</a></div>
+ <h2>あわせて学ぶ</h2><a class="note-link" href="learn-image-size.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABICAYAAAByQzKvAAAE2ElEQVR42u2cMWsVQRDH8y3Exj6NjQiCjSLBgE1QEEWtNFimCMIrhRTaBi3sFSxS2tj4KQRBSBes7aJE8MIcN8e8uZndud29vcvdLvzJe3t7ezO/nZu927uXjY1SSimllFJKKaWUUkopZfal+vWsWqTjlzfvV+D87wfXOyqAEwGW4KaEDHBRBXBCwBQsVwFcIjgd4DLJFcAF8OILgMylxQI+/bKqqv9ngwn6XzTgr1e3ag0BF/sugIlSgl0k4Orpq4qniJSQeV+LSxESYA1ODNzF5WAAyyVNcj7Ip4d73qhd9CTnimAfNIRLIXsHpABemfMpX5OwpJPFX6b5roMhWmuAuwcdwFDny9V9Ac9qMHyA1/KtAljLywWwAzAA60BzAFb36QkY2l06eqm2nxR8izESYDUaPYC1/fsA/nTysALNFrDrVAd1ABtSixUwtEHAV1487uzji+7scC3GIGDt9I5a5Gn6RMAWW8BmFG/vi+6sxWIMRGANuIEwmA73vMuWaC8FDFEsteH1o0Sv61RDuC3gIeE2wmd8MevIrugeJT24jMFVtJwL7ng818NUKmgLASJF92iALacadTi3+gKmmgRgbggCRoPGhMsBa5HOt/P0AP6MloclQ6hBOVOCFaBrOwbHJJ7zTQFeH8AxOXi0CNaMoaNdv9h38jGLvr99vqbQHOxKe6OlCJ4qqMHgvBZhMUBdkRsCGOz2pb3RJjhuTA3v52oN8P7p31pw57X55EMSwPt3djoKBTyp9y365MGLAtiVg7PBpeA0Y3wRDHBzAe4rX9obHCxAA0mG8FTBASPYXIARMtqM9ohnWbPNl/aSQ+ZguSHg6JtbN9bBNnV8IoO6g2//WqUGDG9PxgLO+v4bN04yksOU6ijgqUWw5F/HR0eb5HA7asC927nZyleX8jJtTMDBkP98vmeDGwg41Y1FMsBQrP4KGhQwQANRI9s64hDWjXG7DP6grBE8OOAa8tmRHbCxru0bC2nT68xxifTbHk+L4KZt0LHPjur9ggEnc5g5i/1K33uD5ANFylB+ULhBgDnk1kAe0bsHHeNNTsHjd+MgiEB9fZGodA2odFzJJ5eNyQBTA1rHUAZj1oDQ/QInmNYW1PG2fT/XwDt80pgEX6b9eH23C7fRGmxDrlajzjNApr4ALiq0H9yf2aNBpZNmcATjDExBI9xOZANkK+ieZ4EZUEQ+bfsgubX263hbhfv+9qO4FIGRjB3xiPap44AENQVcCzxjPuVwUeg/6NrWfi0MwOjbZQAMHeIB+oKW8nhn8tTOAFcd3cbbsUgMtpVEMIebbOEHAXPIKWBPVZKfwAGgIuDkK2oIGQ4E4pAvInRuO/cDfUUNumTJAVP5IlsbjKlEJ7dP8pG+7zHYojsCxtwsSUslLocobGmQpM/S3xCBvfzKgIOlgLM9h+MG0O99IQ8pDT6CpAtCWuRmfyaHk5+2guVKJ1QxkWeJTJcNdHUNP2tRO8p7ERQ2f5TCo9zlpHUwsF2qtvxOjEKdxL9GcB1cSydDQ7O21eDxILkQvyyikREDrU/qsQCe1c+6YgFLud13ZtCbAj7QG3MrdGL0AZauSqRcL+VMH+DZ/ssZDRCFwIFKQHidBNiVR2f/O2brCx3WaOPbfYAXWTjUmCuZAnTES8fc5RyuKZ7TZ/qXFwAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><span><b>画像のデータ量とRGBの計算</b><small>800×600画素の写真は何MB？</small></span><i aria-hidden="true">›</i></a><a class="note-link" href="learn-terms-program.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABHklEQVR42u2ZwQ3CMAxFOwyjMECX4cAAILEDV/ZgCXbgxAlx4EBQD0FWRB3bIbFT/KV/aZX0v6Zx03QYXC6XWe3HZ3AAzfDRxZ2tV4fQyjB4arOhcyDFd/y0fTV3hIgZROE1gkNDADKElfDpaBQBQHGPOYADLGEOdAlg0f8FcDkHEz5uHnKA+03fDrB4ADjJ0nO78foxtU1TgLRKSAByENUAvpW5ufA5AAyiCgAlAAbAgfg5APXCWHhOX9UBcuExAEp/KiNABVAZAe4ELgmvUoUod1+9CmHPrwTA1JuY+/hUexNPDSVrF2r1qb4WkgKYWcxNDa1Y/ElpKbxofzTuCGgHZ4WHEHBLw/zHPBS2N2M29BxI1z/ZugdwuVz29QYDzzo0TGCFiQAAAABJRU5ErkJggg==" class="pixel" loading="lazy" alt=""><span><b>プログラミングの用語集</b><small>32語を具体例で確認</small></span><i aria-hidden="true">›</i></a>
+ <div class="note-bottom"><a href="learn.html">解説一覧へ</a><a href="index.html#home">今日の5問へ →</a></div></article>
+<div class="note-share" hidden><button type="button" id="shareLesson">このページを共有</button><span role="status"></span><input hidden readonly aria-label="ページのURL"></div></main><script>
+// 解答は通常の details としても読める。ミニ解説は学習履歴に書き込まない。
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('button[data-mini]')
+ if(!b)return
+ const box=b.closest('.note-quiz')
+ if(!box)return
+ const right=b.dataset.mini===box.dataset.correct
+ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ const p=box.querySelector('.note-verdict')
+ p.textContent=right?'正解！':'もう一度考えてみよう。'
+ p.dataset.right=String(right)
+ box.querySelector('details').open=right
+})
+
+// 公開記事だけに共有操作を追加。URLパラメータは転送しない。
+if(typeof document.querySelector==='function'&&document.querySelector('.note-share')?.querySelector&&
+   /^https?:$/.test(location.protocol)&&!/(^|\.)(localhost|chatgpt\.site)$/.test(location.hostname)){
+ const row=document.querySelector('.note-share')
+ row.hidden=false
+ row.querySelector('button').addEventListener('click',async()=>{
+  const url=new URL(location.href)
+  url.search=''
+  if(!/^#term-\d+-\d+$/.test(url.hash))url.hash=''
+  const status=row.querySelector('[role=status]')
+  try{
+   if(navigator.share){await navigator.share({title:document.title,url:url.href});return}
+   await navigator.clipboard.writeText(url.href);status.textContent='リンクをコピーしました。'
+  }catch(e){
+   if(e.name==='AbortError')return
+   const box=row.querySelector('input')
+   box.hidden=false;box.value=url.href;box.focus();box.select();status.textContent='リンクを選択してコピーできます。'
+  }
+ })
+}
+
+</script>
+</body></html>

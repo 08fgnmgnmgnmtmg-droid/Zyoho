@@ -1,0 +1,22 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-binary.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-image-size.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-audio-size.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-transfer-time.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-trace.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-binary-search.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-logic.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-sampling.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-deviation.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-precision-recall.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-terms-society.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-terms-design.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-terms-program.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/learn-terms-data.html' | absolute_url }}</loc></url>
+</urlset>
